@@ -38,6 +38,13 @@
     document.dispatchEvent(new CustomEvent('pdfsuite:saved', { detail: { blob, filename, how } }));
     return how;
   };
+
+  const TOOL_ICONS = [[/remove background/i, 'content_cut'], [/enhance/i, 'tune'], [/image to image|convert image/i, 'photo_library'],
+    [/images? to pdf/i, 'add_photo_alternate'], [/pdf to images?/i, 'image'], [/compress/i, 'compress'], [/merge/i, 'call_merge'],
+    [/split/i, 'call_split'], [/rotate/i, 'rotate_right'], [/reorder/i, 'swap_vert'], [/unlock/i, 'lock_open'], [/protect/i, 'lock'],
+    [/excel/i, 'table_chart'], [/powerpoint/i, 'slideshow'], [/word to pdf/i, 'picture_as_pdf'], [/pdf to word/i, 'article'],
+    [/resume tailor/i, 'auto_awesome'], [/summar/i, 'summarize'], [/ats/i, 'fact_check']];
+  function toolIcon(title) { const hit = TOOL_ICONS.find(([re]) => re.test(title)); return hit ? hit[1] : 'description'; }
   function fallbackSave(blob, filename) {
     const url = URL.createObjectURL(blob); const a = el('a', { href: url, download: filename });
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
@@ -78,13 +85,16 @@
     const head = root.dataset.head ? $(root.dataset.head) : null;
     const h = head ? head.querySelector('h2') : root.querySelector('h2');
     const p = h && h.nextElementSibling && h.nextElementSibling.tagName === 'P' ? h.nextElementSibling : null;
+    // Title without its leading emoji; the icon tile shows a Material Symbol instead.
+    const titleText = (h ? h.textContent : document.title).trim().replace(/^[^\p{L}\p{N}]+/u, '').trim();
     const steps = el('div', { class: 'tp-steps', 'aria-hidden': 'true' }, [el('span'), el('span'), el('span')]);
     const stepText = el('span', { class: 'tp-step-text' });
     const band = el('header', { class: 'tp-band' }, [
       el('div', { class: 'tp-band-row' }, [
-        el('button', { type: 'button', class: 'tp-back', 'aria-label': 'Back to all tools', text: '‹', onclick: goHome }),
+        el('button', { type: 'button', class: 'tp-back', 'aria-label': 'Back to all tools', onclick: goHome }, [el('span', { class: 'ms', 'aria-hidden': 'true', text: 'arrow_back' })]),
+        el('span', { class: 'tp-icon ms', 'aria-hidden': 'true', text: toolIcon(titleText) }),
         el('div', { class: 'tp-titles' }, [
-          el('h1', { class: 'tp-title', text: h ? h.textContent.trim() : document.title }),
+          el('h1', { class: 'tp-title', text: titleText }),
           p ? el('p', { class: 'tp-desc', text: p.textContent.trim() }) : null,
         ]),
       ]),

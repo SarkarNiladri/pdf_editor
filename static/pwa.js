@@ -22,9 +22,9 @@
   // ---------- styles for the bits this file adds ----------
   const style = document.createElement('style');
   style.textContent = `
-    .pwa-install{display:inline-flex;align-items:center;gap:6px;border:1px solid #e6e8f0;background:#fff;color:#334155;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:650;cursor:pointer;min-height:40px;white-space:nowrap}
-    .pwa-install:hover{border-color:#c7c2ff;color:#5b4cf0}
-    .pwa-tip{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:10001;background:#0f172a;color:#fff;border-radius:16px;padding:14px 44px 14px 16px;font:14px/1.45 Inter,-apple-system,sans-serif;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+    .pwa-install{display:inline-flex;align-items:center;gap:6px;border:1px solid #ecd3ce;background:#fff;color:#59413d;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:650;cursor:pointer;min-height:40px;white-space:nowrap}
+    .pwa-install:hover{border-color:#e1bfba;color:#971f14}
+    .pwa-tip{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:10001;background:#251816;color:#fff;border-radius:16px;padding:14px 44px 14px 16px;font:14px/1.45 Inter,-apple-system,sans-serif;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
     .pwa-tip b{font-weight:700}
     .pwa-tip button{position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:16px;cursor:pointer}
     .pwa-offline{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top));transform:translateX(-50%);z-index:10002;background:#b45309;color:#fff;border-radius:999px;padding:7px 14px;font:600 12.5px Inter,-apple-system,sans-serif;box-shadow:0 10px 30px -12px rgba(0,0,0,.5);white-space:nowrap}

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Document Converter</title>
-  <meta name="theme-color" content="#5b4cf0">
+  <meta name="theme-color" content="#fff8f6">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -20,26 +20,27 @@
   <link rel="stylesheet" href="/static/tool-page.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&family=Red+Hat+Mono:wght@500;600&family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0..1,0&icon_names=add,add_photo_alternate,apps,arrow_back,arrow_forward,article,auto_awesome,bolt,build,call_merge,call_split,clear_all,compress,content_cut,crop_square,delete,description,devices,download,edit_document,edit_note,fact_check,home,image,install_mobile,lock,lock_open,more_horiz,photo_library,picture_as_pdf,redo,rotate_right,search,slideshow,summarize,swap_horiz,swap_vert,table_chart,title,tune,undo,upload_file,verified_user&display=block" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #f1f5f9; color: #0f172a; min-height: 100vh; margin: 0; padding: 0; width: 100%; overflow-x: hidden; }
-    .header { height: 64px; background: #ffffff; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; padding: 0 24px; gap: 20px; flex-shrink: 0; }
+    body { font-family: 'Radio Canada Big', -apple-system, BlinkMacSystemFont, sans-serif; background: #fff0ee; color: #251816; min-height: 100vh; margin: 0; padding: 0; width: 100%; overflow-x: hidden; }
+    .header { height: 64px; background: #ffffff; border-bottom: 1px solid #ecd3ce; display: flex; align-items: center; padding: 0 24px; gap: 20px; flex-shrink: 0; }
     .brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
-    .brand-icon { background: #4f46e5; color: #fff; border-radius: 8px; padding: 6px 10px; font-size: 18px; }
+    .brand-icon { background: #971f14; color: #fff; border-radius: 8px; padding: 6px 10px; font-size: 18px; }
     .nav { display: flex; gap: 4px; margin-left: auto; align-items: center; }
-    .nav button { border: none; background: transparent; padding: 8px 16px; border-radius: 8px; font-weight: 600; color: #64748b; cursor: pointer; font-family: inherit; font-size: 14px; transition: all 0.2s; white-space: nowrap; }
-    .nav button:hover { background: #f1f5f9; color: #0f172a; }
+    .nav button { border: none; background: transparent; padding: 8px 16px; border-radius: 8px; font-weight: 600; color: #6e5551; cursor: pointer; font-family: inherit; font-size: 14px; transition: all 0.2s; white-space: nowrap; }
+    .nav button:hover { background: #fff0ee; color: #251816; }
 
     .wrap { width: 100%; max-width: 100%; margin: 0; padding: 20px 16px; }
-    .converter-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05); padding: 20px 16px; width: 100%; }
-    .tabs-wrapper { border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 18px; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: thin; width: 100%; }
+    .converter-card { background: #ffffff; border: 1px solid #ecd3ce; border-radius: 16px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05); padding: 20px 16px; width: 100%; }
+    .tabs-wrapper { border-bottom: 1px solid #ecd3ce; padding-bottom: 12px; margin-bottom: 18px; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: thin; width: 100%; }
     .tabs-wrapper::-webkit-scrollbar { height: 6px; }
-    .tabs-wrapper::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    .tabs-wrapper::-webkit-scrollbar-thumb { background: #d8b8b2; border-radius: 999px; }
     .tabs { display: flex !important; flex-wrap: nowrap !important; gap: 6px; width: max-content !important; min-width: 100% !important; padding-bottom: 4px; }
-    .tab { padding: 6px 14px; border: 1px solid #e2e8f0; background: #ffffff; border-radius: 999px; font-weight: 600; font-size: 13px; color: #475569; cursor: pointer; transition: all 0.2s; font-family: inherit; white-space: nowrap; flex-shrink: 0 !important; }
-    .tab:hover { background: #f8fafc; border-color: #cbd5e1; }
-    .tab.active { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+    .tab { padding: 6px 14px; border: 1px solid #ecd3ce; background: #ffffff; border-radius: 999px; font-weight: 600; font-size: 13px; color: #59413d; cursor: pointer; transition: all 0.2s; font-family: inherit; white-space: nowrap; flex-shrink: 0 !important; }
+    .tab:hover { background: #fff8f6; border-color: #d8b8b2; }
+    .tab.active { background: #971f14; border-color: #971f14; color: #fff; }
 
     .panel { display: none; }
     .panel.active { display: block; }
@@ -65,56 +66,56 @@
     .organizer-layout .status { grid-area:status; margin-top:0; }
 
 
-    .drop-zone { border: 2px dashed #cbd5e1; border-radius: 14px; min-height: 180px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px 16px; background: #fafbfc; transition: all 0.25s; cursor: pointer; }
-    .drop-zone.drag-over { border-color: #4f46e5; background: #eef2ff; }
+    .drop-zone { border: 2px dashed #d8b8b2; border-radius: 14px; min-height: 180px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px 16px; background: #fafbfc; transition: all 0.25s; cursor: pointer; }
+    .drop-zone.drag-over { border-color: #971f14; background: #ffe9e6; }
     .drop-zone .icon { font-size: 36px; display: block; margin-bottom: 6px; }
     .drop-zone h3 { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
-    .drop-zone p { color: #64748b; font-size: 13px; margin-bottom: 12px; }
-    .drop-zone .choose { display: inline-flex; background: #4f46e5; color: #fff; padding: 8px 18px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; transition: background 0.2s; border: none; }
-    .drop-zone .choose:hover { background: #4338ca; }
+    .drop-zone p { color: #6e5551; font-size: 13px; margin-bottom: 12px; }
+    .drop-zone .choose { display: inline-flex; background: #971f14; color: #fff; padding: 8px 18px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; transition: background 0.2s; border: none; }
+    .drop-zone .choose:hover { background: #7a170e; }
     .drop-zone input[type="file"] { display: none; }
 
-    .image-options { margin-top: 14px; display: none; flex-direction: column; gap: 12px; padding: 14px 16px; background: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0; }
+    .image-options { margin-top: 14px; display: none; flex-direction: column; gap: 12px; padding: 14px 16px; background: #fff8f6; border-radius: 10px; border: 1px solid #ecd3ce; }
     .image-options.visible { display: flex; }
     .option-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .option-row label { font-weight: 600; font-size: 13px; color: #334155; min-width: 80px; }
-    .option-row input[type="number"], .option-row input[type="text"] { width: 80px; padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 13px; font-family: inherit; }
-    .option-row select { padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 13px; font-family: inherit; background: #fff; }
-    .option-row .checkbox-group { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #334155; }
-    .option-row .checkbox-group input[type="checkbox"] { width: 16px; height: 16px; accent-color: #4f46e5; }
+    .option-row label { font-weight: 600; font-size: 13px; color: #59413d; min-width: 80px; }
+    .option-row input[type="number"], .option-row input[type="text"] { width: 80px; padding: 4px 8px; border: 1px solid #ecd3ce; border-radius: 6px; font-size: 13px; font-family: inherit; }
+    .option-row select { padding: 4px 8px; border: 1px solid #ecd3ce; border-radius: 6px; font-size: 13px; font-family: inherit; background: #fff; }
+    .option-row .checkbox-group { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #59413d; }
+    .option-row .checkbox-group input[type="checkbox"] { width: 16px; height: 16px; accent-color: #971f14; }
     .quality-slider, .compress-slider { display: flex; align-items: center; gap: 10px; }
-    .quality-slider input[type="range"], .compress-slider input[type="range"] { width: 120px; accent-color: #4f46e5; }
+    .quality-slider input[type="range"], .compress-slider input[type="range"] { width: 120px; accent-color: #971f14; }
     .quality-slider span, .compress-slider span { font-weight: 600; font-size: 14px; min-width: 30px; }
 
     .files { margin-top: 14px; display: grid; gap: 6px; }
-    .file-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; }
-    .file-item .name { font-weight: 500; color: #0f172a; word-break: break-word; }
-    .file-item .size { color: #64748b; font-size: 12px; margin-left: 8px; white-space: nowrap; }
+    .file-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #fff8f6; border: 1px solid #ecd3ce; border-radius: 8px; font-size: 13px; }
+    .file-item .name { font-weight: 500; color: #251816; word-break: break-word; }
+    .file-item .size { color: #6e5551; font-size: 12px; margin-left: 8px; white-space: nowrap; }
 
-    .organizer-viewer { display:none; margin-top:16px; border:1px solid #dbe3ef; border-radius:12px; overflow:hidden; background:#f8fafc; }
+    .organizer-viewer { display:none; margin-top:16px; border:1px solid #e1bfba; border-radius:12px; overflow:hidden; background:#fff8f6; }
     .organizer-viewer.visible { display:block; }
-    .viewer-head { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; background:#eef2f7; border-bottom:1px solid #dbe3ef; flex-wrap:wrap; }
+    .viewer-head { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; background:#eef2f7; border-bottom:1px solid #e1bfba; flex-wrap:wrap; }
     .viewer-head strong { font-size:14px; }
-    .viewer-head span { color:#64748b; font-size:12px; }
+    .viewer-head span { color:#6e5551; font-size:12px; }
     .page-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(125px,1fr)); gap:12px; padding:14px; max-height:560px; overflow:auto; }
-    .page-thumb { position:relative; border:2px solid #dbe3ef; border-radius:8px; padding:7px; background:#fff; cursor:pointer; min-width:0; text-align:left; }
-    .page-thumb .thumb-image-frame { display:flex; align-items:center; justify-content:center; width:100%; height:150px; overflow:hidden; background:#e2e8f0; }
+    .page-thumb { position:relative; border:2px solid #e1bfba; border-radius:8px; padding:7px; background:#fff; cursor:pointer; min-width:0; text-align:left; }
+    .page-thumb .thumb-image-frame { display:flex; align-items:center; justify-content:center; width:100%; height:150px; overflow:hidden; background:#ecd3ce; }
     .page-thumb img { display:block; width:100%; height:100%; object-fit:contain; transform-origin:center center; transition:transform .18s ease; }
     .page-thumb img.rotate-quarter { transform:rotate(var(--preview-rotation)) scale(var(--preview-scale, .72)); }
     .range-error { width:100%; color:#b91c1c; font-size:12px; font-weight:600; display:none; }
     .page-thumb img.rotate-half { transform:rotate(180deg); }
-    .page-thumb .page-label { display:flex; justify-content:space-between; gap:4px; margin-top:6px; font-size:11px; color:#475569; }
-    .page-thumb.selected { border-color:#4f46e5; background:#eef2ff; box-shadow:0 0 0 1px #4f46e5; }
+    .page-thumb .page-label { display:flex; justify-content:space-between; gap:4px; margin-top:6px; font-size:11px; color:#59413d; }
+    .page-thumb.selected { border-color:#971f14; background:#ffe9e6; box-shadow:0 0 0 1px #971f14; }
     .page-thumb.dragging { opacity:.4; }
-    .page-thumb .selection-mark { position:absolute; top:9px; right:9px; background:#4f46e5; color:white; border-radius:50%; width:20px; height:20px; display:none; align-items:center; justify-content:center; font-size:12px; }
+    .page-thumb .selection-mark { position:absolute; top:9px; right:9px; background:#971f14; color:white; border-radius:50%; width:20px; height:20px; display:none; align-items:center; justify-content:center; font-size:12px; }
     .page-thumb.selected .selection-mark { display:flex; }
-    .viewer-help { padding:0 14px 12px; color:#64748b; font-size:12px; }
+    .viewer-help { padding:0 14px 12px; color:#6e5551; font-size:12px; }
     .actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
-    .convert-btn { background: #4f46e5; color: #fff; border: none; border-radius: 8px; padding: 10px 20px; font-weight: 700; font-size: 14px; cursor: pointer; transition: background 0.2s; font-family: inherit; }
-    .convert-btn:hover { background: #4338ca; }
+    .convert-btn { background: #971f14; color: #fff; border: none; border-radius: 8px; padding: 10px 20px; font-weight: 700; font-size: 14px; cursor: pointer; transition: background 0.2s; font-family: inherit; }
+    .convert-btn:hover { background: #7a170e; }
     .convert-btn:disabled { opacity: 0.5; pointer-events: none; }
 
-    .status { margin-top: 14px; padding: 10px 14px; border-radius: 8px; background: #f8fafc; color: #475569; font-size: 13px; display: none; }
+    .status { margin-top: 14px; padding: 10px 14px; border-radius: 8px; background: #fff8f6; color: #59413d; font-size: 13px; display: none; }
     .status.show { display: block; }
     .status.error { background: #fef2f2; color: #b91c1c; }
     .status.ok { background: #f0fdf4; color: #166534; }
@@ -144,7 +145,7 @@
     html.embedded .header { display: none !important; }
     .tool-head { margin: 0 0 16px; }
     .tool-head h2 { margin: 0; font-size: 22px; letter-spacing: -.3px; }
-    .tool-head p { margin: 4px 0 0; color: #64748b; font-size: 14px; }
+    .tool-head p { margin: 4px 0 0; color: #6e5551; font-size: 14px; }
     html.single-tool #organizerViewer:not(.visible) { display: none !important; }
     html.single-tool #fileList { display: none !important; }
     /* One tool: controls, button and result in the left column, pages on the right. */
@@ -163,6 +164,7 @@
       if (window.top !== window) document.documentElement.classList.add('embedded');
     })();
   </script>
+  <link rel="stylesheet" href="/static/papershift.css">
 </head>
 <body>
   <header class="header">
@@ -344,9 +346,9 @@
       else { opt.classList.remove('visible'); }
       const pdfOpt = $('pdfOptions');
       const pdfOptionMarkup = {
-        'split-pdf': '<div class="option-row"><label for="pageRanges">Page ranges:</label><input id="pageRanges" type="text" placeholder="e.g. 1-3,5,8-10" style="width:min(360px,100%);"><span style="font-size:12px;color:#64748b;">Each item becomes a separate PDF in a ZIP.</span></div>',
+        'split-pdf': '<div class="option-row"><label for="pageRanges">Page ranges:</label><input id="pageRanges" type="text" placeholder="e.g. 1-3,5,8-10" style="width:min(360px,100%);"><span style="font-size:12px;color:#6e5551;">Each item becomes a separate PDF in a ZIP.</span></div>',
         'rotate-pdf': '<div class="option-row"><label for="rotation">Rotation:</label><select id="rotation"><option value="90">90° clockwise</option><option value="180">180°</option><option value="270">270° clockwise</option></select><label for="pageRanges">Pages:</label><input id="pageRanges" type="text" value="all" placeholder="all or 1-3,5" style="width:180px;"></div>',
-        'reorder-pdf': '<div class="option-row"><label for="pageOrder">New page order:</label><input id="pageOrder" type="text" placeholder="e.g. 3,1,2,4" style="width:min(360px,100%);"><span style="font-size:12px;color:#64748b;">Include every page exactly once.</span></div>'
+        'reorder-pdf': '<div class="option-row"><label for="pageOrder">New page order:</label><input id="pageOrder" type="text" placeholder="e.g. 3,1,2,4" style="width:min(360px,100%);"><span style="font-size:12px;color:#6e5551;">Include every page exactly once.</span></div>'
       };
       pdfOpt.innerHTML = pdfOptionMarkup[conversion] || '';
       pdfOpt.style.display = pdfOpt.innerHTML ? 'flex' : 'none';

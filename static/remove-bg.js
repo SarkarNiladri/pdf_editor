@@ -29,35 +29,35 @@
   const CSS = `
   .rb-editor[hidden] { display: none !important; }
   .rb-editor { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
-  .rb-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 14px; }
-  .rb-modes button { border: 0; background: transparent; border-radius: 10px; min-height: 52px; padding: 6px 4px; font: inherit; font-size: 13px; font-weight: 650; color: #475569; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; line-height: 1.15; }
+  .rb-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; background: #fff0ee; border: 1px solid #ecd3ce; border-radius: 14px; }
+  .rb-modes button { border: 0; background: transparent; border-radius: 10px; min-height: 52px; padding: 6px 4px; font: inherit; font-size: 13px; font-weight: 650; color: #59413d; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; line-height: 1.15; }
   .rb-modes button .rb-ico { font-size: 18px; }
-  .rb-modes button[aria-pressed="true"] { background: #fff; color: var(--accent, #4f46e5); box-shadow: 0 1px 3px rgba(15,23,42,.14); }
-  .rb-hint { margin: 0; font-size: 13.5px; line-height: 1.45; color: #1e293b; background: var(--accent-soft, #eef2ff); border-radius: 12px; padding: 10px 12px; }
-  .rb-stage { position: relative; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; display: flex; align-items: center; justify-content: center; min-height: 240px; border-radius: 12px; border: 1px solid #e2e8f0; }
+  .rb-modes button[aria-pressed="true"] { background: #fff; color: var(--accent, #971f14); box-shadow: 0 1px 3px rgba(37, 24, 22,.14); }
+  .rb-hint { margin: 0; font-size: 13.5px; line-height: 1.45; color: #3c2d2a; background: var(--accent-soft, #ffe9e6); border-radius: 12px; padding: 10px 12px; }
+  .rb-stage { position: relative; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; display: flex; align-items: center; justify-content: center; min-height: 240px; border-radius: 12px; border: 1px solid #ecd3ce; }
   .rb-layer { position: relative; transform-origin: 0 0; line-height: 0; }
   .rb-layer[hidden] { display: none; }
   .rb-layer canvas { display: block; }
-  .rb-box { position: absolute; border: 2px dashed var(--accent, #4f46e5); background: rgba(79,70,229,.08); box-shadow: 0 0 0 1px rgba(255,255,255,.8); pointer-events: none; }
+  .rb-box { position: absolute; border: 2px dashed var(--accent, #971f14); background: rgba(151, 31, 20,.08); box-shadow: 0 0 0 1px rgba(255,255,255,.8); pointer-events: none; }
   .rb-box[hidden], .rb-cursor[hidden] { display: none; }
-  .rb-cursor { position: absolute; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(15,23,42,.6), inset 0 0 0 1px rgba(15,23,42,.6); pointer-events: none; transform: translate(-50%, -50%); }
+  .rb-cursor { position: absolute; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(37, 24, 22,.6), inset 0 0 0 1px rgba(37, 24, 22,.6); pointer-events: none; transform: translate(-50%, -50%); }
   .rb-cursor.erase { background: rgba(239,68,68,.18); }
   .rb-cursor.keep { background: rgba(16,185,129,.18); }
   .rb-zoom { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; }
   .rb-zoom[hidden] { display: none; }
-  .rb-zoom small { margin-right: auto; font-size: 12px; color: #94a3b8; }
-  .rb-zoom button { width: 40px; height: 40px; border-radius: 12px; border: 1px solid #e2e8f0; background: #fff; font: inherit; font-size: 19px; font-weight: 700; color: #334155; cursor: pointer; }
+  .rb-zoom small { margin-right: auto; font-size: 12px; color: #8d716c; }
+  .rb-zoom button { width: 40px; height: 40px; border-radius: 12px; border: 1px solid #ecd3ce; background: #fff; font: inherit; font-size: 19px; font-weight: 700; color: #59413d; cursor: pointer; }
   .rb-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 6px; }
-  .rb-tools button, .rb-row button { min-height: 46px; border-radius: 12px; border: 1px solid #e2e8f0; background: #fff; font: inherit; font-size: 13px; font-weight: 650; color: #334155; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 4px; }
+  .rb-tools button, .rb-row button { min-height: 46px; border-radius: 12px; border: 1px solid #ecd3ce; background: #fff; font: inherit; font-size: 13px; font-weight: 650; color: #59413d; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 4px; }
   .rb-tools button .rb-ico { font-size: 16px; }
-  .rb-tools button[aria-pressed="true"] { border-color: var(--accent, #4f46e5); background: var(--accent-soft, #eef2ff); color: var(--accent, #4f46e5); box-shadow: inset 0 0 0 1px var(--accent, #4f46e5); }
+  .rb-tools button[aria-pressed="true"] { border-color: var(--accent, #971f14); background: var(--accent-soft, #ffe9e6); color: var(--accent, #971f14); box-shadow: inset 0 0 0 1px var(--accent, #971f14); }
   .rb-tools button[hidden], .rb-opt[hidden] { display: none; }
   .rb-row { display: flex; gap: 6px; }
   .rb-row button { flex: 1; flex-direction: row; gap: 6px; min-height: 40px; }
   .rb-row button:disabled { opacity: .45; cursor: default; }
   .rb-opt label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
   .rb-opt input[type=range] { width: 100%; height: 28px; }
-  .rb-opt small { display: block; font-size: 11.5px; color: #94a3b8; margin-top: 2px; }
+  .rb-opt small { display: block; font-size: 11.5px; color: #8d716c; margin-top: 2px; }
   .rb-check { display: flex !important; justify-content: flex-start !important; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; margin-top: 6px; }
   .rb-check input { width: 20px; height: 20px; }
   @media (max-width: 900px) { .rb-zoom button { width: 44px; height: 44px; } }
@@ -138,20 +138,20 @@
     ]);
 
     // Finishing options (shown once there is a result).
-    const label = text => el('span', { text, style: 'font-size:13px;font-weight:600;color:#0f172a' });
+    const label = text => el('span', { text, style: 'font-size:13px;font-weight:600;color:#251816' });
     const choiceStyle = 'flex:1 1 72px;min-width:0;padding:8px 6px;font-size:13px';
     const bgChoices = [['transparent', 'Transparent'], ['white', 'White'], ['colour', 'Colour'], ['blur', 'Blurred']]
       .filter(([value]) => value !== 'blur' || canFilter)
       .map(([value, text]) => el('button', { type: 'button', class: 'btn', 'data-bg': value, style: choiceStyle, text }));
     const colour = el('input', { type: 'color', value: '#4f46e5', 'aria-label': 'Background colour',
-      style: 'width:44px;height:38px;padding:2px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;cursor:pointer' });
+      style: 'width:44px;height:38px;padding:2px;border:1px solid #ecd3ce;border-radius:8px;background:#fff;cursor:pointer' });
     const cleanup = range('removeBgCleanup', 0, 100, 1, 0);
     const soften = range('removeBgSoften', 0, 10, 0.5, 0);
     const cleanupVal = el('span', { text: '0' }), softenVal = el('span', { text: '0 px' });
     const rangeRow = (title, inputEl, value, help) => el('div', { class: 'rb-opt' }, [
       el('label', { for: inputEl.id }, [el('span', { text: title }), value]), inputEl, el('small', { text: help }),
     ]);
-    const finish = el('div', { style: 'display:none;flex-direction:column;gap:14px;padding-top:14px;border-top:1px solid #e2e8f0' }, [
+    const finish = el('div', { style: 'display:none;flex-direction:column;gap:14px;padding-top:14px;border-top:1px solid #ecd3ce' }, [
       el('div', {}, [label('Background'), el('div', { style: 'display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center' }, [...bgChoices, colour])]),
       rangeRow('Edge clean-up', cleanup, cleanupVal, 'Removes a faint halo left around the subject.'),
       rangeRow('Edge softness', soften, softenVal, 'Feathers the outline so it blends into a new background.'),
@@ -606,7 +606,7 @@
         btn.classList.toggle('btn-primary', on);
         btn.setAttribute('aria-pressed', String(on));
       }
-      colour.style.outline = background === 'colour' ? '2px solid #4f46e5' : 'none';
+      colour.style.outline = background === 'colour' ? '2px solid #971f14' : 'none';
     }
     bgChoices.forEach(btn => btn.onclick = () => { background = btn.dataset.bg; paintChoices(); schedule(); });
     colour.oninput = () => { background = 'colour'; paintChoices(); schedule(); };

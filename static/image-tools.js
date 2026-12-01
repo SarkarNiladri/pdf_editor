@@ -38,7 +38,7 @@
   }
   function setStatus(node, text, kind) {
     node.textContent = text;
-    node.style.color = kind === 'error' ? '#dc2626' : kind === 'ok' ? '#059669' : '#64748b';
+    node.style.color = kind === 'error' ? '#ba1a1a' : kind === 'ok' ? '#166534' : '#6e5551';
   }
   function loadImage(src) {
     return new Promise((resolve, reject) => {
@@ -51,18 +51,18 @@
 
   // "After | Before" switch shown above a preview.
   function compareSwitch(onChange) {
-    const style = 'border:none;background:transparent;padding:5px 12px;border-radius:999px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;color:#475569';
+    const style = 'border:none;background:transparent;padding:5px 12px;border-radius:999px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;color:#59413d';
     const after = el('button', { type: 'button', style, 'aria-pressed': 'true', text: 'After' });
     const before = el('button', { type: 'button', style, 'aria-pressed': 'false', text: 'Before' });
     const wrap = el('div', { role: 'group', 'aria-label': 'Compare with the original',
-      style: 'display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:#f1f5f9;border:1px solid #e2e8f0' }, [after, before]);
+      style: 'display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:#fff0ee;border:1px solid #ecd3ce' }, [after, before]);
     let showingBefore = false;
     const paint = () => {
       for (const [btn, on] of [[after, !showingBefore], [before, showingBefore]]) {
         btn.setAttribute('aria-pressed', String(on));
         btn.style.background = on ? '#fff' : 'transparent';
-        btn.style.color = on ? '#4f46e5' : '#475569';
-        btn.style.boxShadow = on ? '0 1px 3px rgba(15,23,42,.12)' : 'none';
+        btn.style.color = on ? '#971f14' : '#59413d';
+        btn.style.boxShadow = on ? '0 1px 3px rgba(37, 24, 22,.12)' : 'none';
       }
     };
     after.onclick = () => { showingBefore = false; paint(); onChange(false); };
@@ -84,7 +84,7 @@
   function busyBadge(box) {
     box.style.position = 'relative';
     const badge = el('div', { 'aria-live': 'polite', text: 'Updating preview…',
-      style: 'position:absolute;top:10px;right:10px;background:rgba(15,23,42,.72);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;display:none' });
+      style: 'position:absolute;top:10px;right:10px;background:rgba(37, 24, 22,.72);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;display:none' });
     box.append(badge);
     return { show(on) { badge.style.display = on ? 'block' : 'none'; } };
   }
@@ -122,7 +122,7 @@
     const switcher = compareSwitch(showBefore => show(showBefore));
     const heading = box.parentElement.querySelector('h3');
     if (heading) previewHeader(heading, 'Live preview', switcher);
-    const hint = el('p', { style: 'margin-top:10px;font-size:12.5px;color:#64748b;text-align:center',
+    const hint = el('p', { style: 'margin-top:10px;font-size:12.5px;color:#6e5551;text-align:center',
       text: 'The preview updates as you move the sliders. Nothing is downloaded until you press Apply & Download.' });
     box.after(hint);
 
