@@ -18,6 +18,7 @@ const SHELL_URLS = [
   '/edit-existing-text',
   '/converter',
   '/static/theme.css',
+  '/static/papershift.css',
   '/static/pwa.js',
   '/static/net.js',
   '/static/tool-page.js',

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>PDF Suite</title>
-  <meta name="theme-color" content="#5b4cf0">
+  <meta name="theme-color" content="#fff8f6">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -22,39 +22,40 @@
   <link rel="stylesheet" href="/static/tool-page.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&family=Red+Hat+Mono:wght@500;600&family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0..1,0&icon_names=add,add_photo_alternate,apps,arrow_back,arrow_forward,article,auto_awesome,bolt,build,call_merge,call_split,clear_all,compress,content_cut,crop_square,delete,description,devices,download,edit_document,edit_note,fact_check,home,image,install_mobile,lock,lock_open,more_horiz,photo_library,picture_as_pdf,redo,rotate_right,search,slideshow,summarize,swap_horiz,swap_vert,table_chart,title,tune,undo,upload_file,verified_user&display=block" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #f8fafc; color: #0f172a; display: flex; flex-direction: column; touch-action: manipulation; }
+    body { font-family: 'Radio Canada Big', -apple-system, BlinkMacSystemFont, sans-serif; background: #fff8f6; color: #251816; display: flex; flex-direction: column; touch-action: manipulation; }
     
-    .app-header { height: 64px; display: flex; align-items: center; padding: 0 24px; background: #ffffff; border-bottom: 1px solid #e2e8f0; flex-shrink: 0; z-index: 100; }
+    .app-header { height: 64px; display: flex; align-items: center; padding: 0 24px; background: #ffffff; border-bottom: 1px solid #ecd3ce; flex-shrink: 0; z-index: 100; }
     .brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; letter-spacing: -0.3px; cursor: pointer; }
-    .brand-icon { background: #4f46e5; color: #fff; border-radius: 8px; padding: 6px 10px; font-size: 18px; }
-    .btn-home { display: none; margin-left: auto; background: #f1f5f9; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 600; color: #0f172a; cursor: pointer; font-size: 14px; }
-    .btn-home:hover { background: #e2e8f0; }
+    .brand-icon { background: #971f14; color: #fff; border-radius: 8px; padding: 6px 10px; font-size: 18px; }
+    .btn-home { display: none; margin-left: auto; background: #fff0ee; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 600; color: #251816; cursor: pointer; font-size: 14px; }
+    .btn-home:hover { background: #ecd3ce; }
 
     .app-view { display: none; flex: 1; position: relative; overflow: hidden; }
     .app-view.active { display: flex; }
 
-    #homeView { background: #f8fafc; overflow-y: auto; padding: 40px 20px 80px 20px; justify-content: center; }
+    #homeView { background: #fff8f6; overflow-y: auto; padding: 40px 20px 80px 20px; justify-content: center; }
     #homeView::-webkit-scrollbar { width: 0px; }
     .home-container { max-width: 1200px; width: 100%; margin: 0 auto; }
     .home-header { text-align: center; margin-bottom: 40px; }
     .home-header h1 { font-size: 32px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.5px; }
-    .home-header p { color: #64748b; font-size: 16px; }
+    .home-header p { color: #6e5551; font-size: 16px; }
     .tool-discovery { margin: 0 auto 26px; max-width: 920px; }
     .tool-search-wrap { position: relative; margin: 0 auto 18px; max-width: 520px; }
-    .tool-search-wrap input { width: 100%; height: 46px; padding: 0 16px 0 44px; border: 1px solid #dbe3ef; border-radius: 12px; background: #fff; color: #0f172a; font: inherit; font-size: 14px; outline: none; box-shadow: 0 2px 8px rgba(15,23,42,.03); }
-    .tool-search-wrap input:focus { border-color: #818cf8; box-shadow: 0 0 0 3px rgba(99,102,241,.12); }
-    .tool-search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 17px; pointer-events: none; }
+    .tool-search-wrap input { width: 100%; height: 46px; padding: 0 16px 0 44px; border: 1px solid #e1bfba; border-radius: 12px; background: #fff; color: #251816; font: inherit; font-size: 14px; outline: none; box-shadow: 0 2px 8px rgba(37, 24, 22,.03); }
+    .tool-search-wrap input:focus { border-color: #b93829; box-shadow: 0 0 0 3px rgba(151, 31, 20,.12); }
+    .tool-search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #8d716c; font-size: 17px; pointer-events: none; }
     .tool-tabs { display: flex; justify-content: center; gap: 8px; overflow-x: auto; padding: 4px 2px 10px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
-    .tool-tab { flex: 0 0 auto; border: 1px solid #e2e8f0; border-radius: 999px; background: #fff; color: #475569; padding: 9px 16px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: background .18s, color .18s, border-color .18s, box-shadow .18s; }
-    .tool-tab:hover { border-color: #a5b4fc; color: #4338ca; }
-    .tool-tab.active { background: #4f46e5; color: #fff; border-color: #4f46e5; box-shadow: 0 4px 10px rgba(79,70,229,.18); }
+    .tool-tab { flex: 0 0 auto; border: 1px solid #ecd3ce; border-radius: 999px; background: #fff; color: #59413d; padding: 9px 16px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: background .18s, color .18s, border-color .18s, box-shadow .18s; }
+    .tool-tab:hover { border-color: #d9a59d; color: #7a170e; }
+    .tool-tab.active { background: #971f14; color: #fff; border-color: #971f14; box-shadow: 0 4px 10px rgba(151, 31, 20,.18); }
     .tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; padding-bottom: 40px; }
     .tool-card[hidden] { display: none !important; }
-    .tool-empty { display: none; padding: 34px 16px; text-align: center; color: #64748b; background: #fff; border: 1px dashed #cbd5e1; border-radius: 14px; margin-bottom: 40px; }
+    .tool-empty { display: none; padding: 34px 16px; text-align: center; color: #6e5551; background: #fff; border: 1px dashed #d8b8b2; border-radius: 14px; margin-bottom: 40px; }
     .tool-empty.visible { display: block; }
     @media (max-width: 640px) {
       #homeView { padding: 28px 14px 60px; justify-content: flex-start; }
@@ -65,41 +66,41 @@
       .tool-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
       .tool-card { padding: 20px; }
     }
-    .tool-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; cursor: pointer; transition: all 0.2s ease; display: flex; flex-direction: column; gap: 16px; }
-    .tool-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.08); border-color: #cbd5e1; }
+    .tool-card { background: #ffffff; border: 1px solid #ecd3ce; border-radius: 16px; padding: 24px; cursor: pointer; transition: all 0.2s ease; display: flex; flex-direction: column; gap: 16px; }
+    .tool-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.08); border-color: #d8b8b2; }
     .tool-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: white; }
-    .icon-purple { background: #8b5cf6; } .icon-red { background: #ef4444; } .icon-blue { background: #3b82f6; } .icon-green { background: #10b981; } .icon-orange { background: #f59e0b; } .icon-gray { background: #64748b; } .icon-pink { background: #ec4899; }
-    .tool-card h3 { font-size: 16px; font-weight: 700; color: #0f172a; }
-    .tool-card p { font-size: 13px; color: #64748b; line-height: 1.5; }
+    .icon-purple { background: #b93829; } .icon-red { background: #ef4444; } .icon-blue { background: #3b82f6; } .icon-green { background: #166534; } .icon-orange { background: #f59e0b; } .icon-gray { background: #6e5551; } .icon-pink { background: #ec4899; }
+    .tool-card h3 { font-size: 16px; font-weight: 700; color: #251816; }
+    .tool-card p { font-size: 13px; color: #6e5551; line-height: 1.5; }
 
     .page-container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 30px 20px; overflow-y: auto; height: 100%; }
     .card-panel { background: white; padding: 30px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
     
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff; color: #334155; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.15s; font-family: inherit; text-decoration: none; }
-    .btn:hover { background: #f1f5f9; }
-    .btn-primary { background: #4f46e5; color: #fff; border-color: #4f46e5; }
-    .btn-primary:hover { background: #4338ca; }
-    .btn-success { background: #059669; color: #fff; border-color: #059669; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border: 1px solid #ecd3ce; border-radius: 8px; background: #ffffff; color: #59413d; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.15s; font-family: inherit; text-decoration: none; }
+    .btn:hover { background: #fff0ee; }
+    .btn-primary { background: #971f14; color: #fff; border-color: #971f14; }
+    .btn-primary:hover { background: #7a170e; }
+    .btn-success { background: #166534; color: #fff; border-color: #166534; }
     .btn-success:hover { background: #047857; }
-    .btn-danger { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .btn-danger { background: #ba1a1a; color: #fff; border-color: #ba1a1a; }
     .btn-danger:hover { background: #b91c1c; }
     .btn:disabled { opacity: 0.5; pointer-events: none; }
     
-    .upload-zone { border: 2px dashed #cbd5e1; border-radius: 12px; padding: 40px 20px; text-align: center; cursor: pointer; transition: all 0.25s; background: #f8fafc; }
-    .upload-zone:hover { border-color: #818cf8; background: #eef2ff; }
+    .upload-zone { border: 2px dashed #d8b8b2; border-radius: 12px; padding: 40px 20px; text-align: center; cursor: pointer; transition: all 0.25s; background: #fff8f6; }
+    .upload-zone:hover { border-color: #b93829; background: #ffe9e6; }
     .upload-zone .icon { font-size: 40px; display: block; margin-bottom: 10px; }
 
     /* Checkerboard for Background Remover */
     .checkerboard {
       background-color: #fff;
-      background-image: linear-gradient(45deg, #e2e8f0 25%, transparent 25%), linear-gradient(-45deg, #e2e8f0 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e2e8f0 75%), linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+      background-image: linear-gradient(45deg, #ecd3ce 25%, transparent 25%), linear-gradient(-45deg, #ecd3ce 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #ecd3ce 75%), linear-gradient(-45deg, transparent 75%, #ecd3ce 75%);
       background-size: 20px 20px;
       background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
     }
 
     .editor-layout { display: flex; width: 100%; height: 100%; }
-    .sidebar { width: 320px; min-width: 320px; background: #ffffff; border-right: 1px solid #e2e8f0; padding: 20px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; z-index: 20; }
-    .sidebar-close { display: none; background: none; border: none; font-size: 24px; align-self: flex-end; cursor: pointer; color: #64748b; }
+    .sidebar { width: 320px; min-width: 320px; background: #ffffff; border-right: 1px solid #ecd3ce; padding: 20px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; z-index: 20; }
+    .sidebar-close { display: none; background: none; border: none; font-size: 24px; align-self: flex-end; cursor: pointer; color: #6e5551; }
     @media (max-width: 768px) {
       .sidebar { position: fixed; top: 64px; left: 0; bottom: 0; width: 85%; max-width: 340px; transform: translateX(-100%); box-shadow: 0 8px 30px rgba(0,0,0,0.15); z-index: 30; }
       .sidebar.open { transform: translateX(0); }
@@ -113,51 +114,51 @@
     @media (max-width: 768px) {
       /* Phones: once a PDF is open the page fills the screen and the tools sit in a bottom bar. */
       .editor-ready .tools-toggle { display: none !important; }
-      .editor-ready .dock-download { display: inline-flex; align-items: center; padding: 6px 12px; border: 0; border-radius: 999px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #5b4cf0, #8b5cf6); white-space: nowrap; }
+      .editor-ready .dock-download { display: inline-flex; align-items: center; padding: 6px 12px; border: 0; border-radius: 999px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #971f14, #b93829); white-space: nowrap; }
       .editor-ready .edit-dock:not([hidden]) { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 24; justify-content: space-around; gap: 2px;
-        padding: 6px 6px calc(8px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.97); border-top: 1px solid #e6e8f0; box-shadow: 0 -10px 30px -18px rgba(30,27,75,.35); }
-      .edit-dock button { flex: 1; min-height: 52px; border: 0; background: none; border-radius: 12px; font: inherit; font-size: 11px; font-weight: 650; color: #334155; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; }
+        padding: 6px 6px calc(8px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.97); border-top: 1px solid #ecd3ce; box-shadow: 0 -10px 30px -18px rgba(37, 24, 22,.35); }
+      .edit-dock button { flex: 1; min-height: 52px; border: 0; background: none; border-radius: 12px; font: inherit; font-size: 11px; font-weight: 650; color: #59413d; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; }
       .edit-dock button span { font-size: 19px; line-height: 1; font-weight: 800; }
-      .edit-dock button:active, .edit-dock button.on { background: #eeecff; color: #5b4cf0; }
+      .edit-dock button:active, .edit-dock button.on { background: #ffe9e6; color: #971f14; }
       .edit-dock button:disabled { opacity: .4; }
       .editor-ready .viewer-wrap { padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
       .editor-ready .toolbar { gap: 6px; padding: 0 8px; }
       .editor-ready #pageInput { display: none; }
     }
-    .home-help { text-align: center; font-size: 13px; margin: 18px 0 90px; } .home-help a { color: #5b4cf0; font-weight: 600; }
-    .tool-section-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #94a3b8; margin-top: 4px; }
+    .home-help { text-align: center; font-size: 13px; margin: 18px 0 90px; } .home-help a { color: #971f14; font-weight: 600; }
+    .tool-section-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #8d716c; margin-top: 4px; }
     .tool-grid-sidebar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     
-    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; background: #f1f5f9; position: relative; }
-    .toolbar { height: 52px; background: #ffffff; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; gap: 10px; padding: 0 12px; flex-shrink: 0; }
+    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; background: #fff0ee; position: relative; }
+    .toolbar { height: 52px; background: #ffffff; border-bottom: 1px solid #ecd3ce; display: flex; align-items: center; gap: 10px; padding: 0 12px; flex-shrink: 0; }
     .toolbar[hidden] { display: none !important; }
     .toolbar .spacer { flex: 1; }
     .toolbar .page-nav { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; }
-    .toolbar input[type="number"] { width: 48px; padding: 4px 6px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 14px; text-align: center; font-family: inherit; }
-    .viewer-wrap { flex: 1; overflow: auto; padding: 20px 12px; display: flex; justify-content: center; align-items: flex-start; background: #e2e8f0; background-image: radial-gradient(circle at 20px 20px, #cbd5e1 1px, transparent 1px); background-size: 40px 40px; touch-action: pan-x pan-y; }
+    .toolbar input[type="number"] { width: 48px; padding: 4px 6px; border: 1px solid #ecd3ce; border-radius: 6px; font-size: 14px; text-align: center; font-family: inherit; }
+    .viewer-wrap { flex: 1; overflow: auto; padding: 20px 12px; display: flex; justify-content: center; align-items: flex-start; background: #ecd3ce; background-image: radial-gradient(circle at 20px 20px, #d8b8b2 1px, transparent 1px); background-size: 40px 40px; touch-action: pan-x pan-y; }
     .page-container-pdf { position: relative; background: #ffffff; border-radius: 8px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12); overflow: hidden; touch-action: none; }
     .page-container-pdf img { display: block; width: 100%; height: 100%; }
     .page-container-pdf .overlay { position: absolute; inset: 0; pointer-events: auto; touch-action: none; }
-    .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: #94a3b8; gap: 12px; cursor: pointer; }
+    .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: #8d716c; gap: 12px; cursor: pointer; }
     .empty-state .icon { font-size: 56px; }
     .empty-state p { font-size: 18px; font-weight: 500; }
     
     .object { position: absolute; pointer-events: none; border: 1px solid transparent; cursor: move; white-space: pre-wrap; overflow: visible; user-select: none; background: transparent !important; touch-action: none; }
-    .object.selected { border: 2px solid #4f46e5 !important; }
+    .object.selected { border: 2px solid #971f14 !important; }
     .rotate-handle { position:absolute; left:50%; top:-34px; width:18px; height:18px; margin-left:-9px; border-radius:50%; background:#16a34a; border:2px solid #fff; z-index:6; pointer-events:auto; cursor:grab; box-shadow:0 1px 4px rgba(0,0,0,.25); }
-    .resize-handle { position: absolute; width: 20px; height: 20px; background: #4f46e5; border: 2px solid #ffffff; border-radius: 3px; z-index: 5; pointer-events: auto; box-shadow: 0 1px 4px rgba(0,0,0,0.2); touch-action: none; }
+    .resize-handle { position: absolute; width: 20px; height: 20px; background: #971f14; border: 2px solid #ffffff; border-radius: 3px; z-index: 5; pointer-events: auto; box-shadow: 0 1px 4px rgba(0,0,0,0.2); touch-action: none; }
     .resize-handle.nw { left: -10px; top: -10px; cursor: nwse-resize; } .resize-handle.n { left: 50%; top: -10px; transform: translateX(-50%); cursor: ns-resize; } .resize-handle.ne { right: -10px; top: -10px; cursor: nesw-resize; }
     .resize-handle.e { right: -10px; top: 50%; transform: translateY(-50%); cursor: ew-resize; } .resize-handle.se { right: -10px; bottom: -10px; cursor: nwse-resize; } .resize-handle.s { left: 50%; bottom: -10px; transform: translateX(-50%); cursor: ns-resize; }
     .resize-handle.sw { left: -10px; bottom: -10px; cursor: nesw-resize; } .resize-handle.w { left: -10px; top: 50%; transform: translateY(-50%); cursor: ew-resize; }
 
-    .modal { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px); align-items: center; justify-content: center; z-index: 10000; padding: 12px; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(37, 24, 22, 0.5); backdrop-filter: blur(4px); align-items: center; justify-content: center; z-index: 10000; padding: 12px; }
     .modal.open { display: flex; }
     .modal-dialog { width: min(540px, 100%); max-height: 90vh; background: #ffffff; border-radius: 16px; padding: 24px 20px; box-shadow: 0 40px 80px rgba(0, 0, 0, 0.3); overflow-y: auto; }
-    .modal-dialog h2 { font-size: 20px; font-weight: 700; margin-bottom: 18px; color: #0f172a; }
-    .modal-dialog label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin: 14px 0 4px; }
-    .modal-dialog textarea, .modal-dialog input[type="text"], .modal-dialog input[type="number"], .modal-dialog select { width: 100%; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 16px; font-family: inherit; transition: border 0.15s; background: #ffffff; }
+    .modal-dialog h2 { font-size: 20px; font-weight: 700; margin-bottom: 18px; color: #251816; }
+    .modal-dialog label { display: block; font-size: 13px; font-weight: 600; color: #59413d; margin: 14px 0 4px; }
+    .modal-dialog textarea, .modal-dialog input[type="text"], .modal-dialog input[type="number"], .modal-dialog select { width: 100%; padding: 10px 12px; border: 1px solid #ecd3ce; border-radius: 8px; font-size: 16px; font-family: inherit; transition: border 0.15s; background: #ffffff; }
     .modal-dialog .row { display: grid; grid-template-columns: 1fr 90px; gap: 12px; }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; padding-top: 16px; border-top: 1px solid #f1f5f9; flex-wrap: wrap; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; padding-top: 16px; border-top: 1px solid #fff0ee; flex-wrap: wrap; }
     .modal-actions .btn-danger { margin-right: auto; }
 
     @media (max-width: 900px) { .tailor-grid, .split-grid { grid-template-columns: 1fr !important; } }
@@ -169,7 +170,7 @@
     /* Refreshed add/edit dialogs */
     .modal-card, .dialog, .editor-modal {
       border-radius: 18px !important;
-      box-shadow: 0 24px 70px rgba(15, 23, 42, .24) !important;
+      box-shadow: 0 24px 70px rgba(37, 24, 22, .24) !important;
       border: 1px solid rgba(226, 232, 240, .9) !important;
     }
     .modal-card h2, .dialog h2, .editor-modal h2 {
@@ -181,16 +182,16 @@
     .modal-card label, .dialog label, .editor-modal label {
       display: block;
       margin: 12px 0 6px;
-      color: #475569;
+      color: #59413d;
       font-size: 12px;
       font-weight: 650;
     }
     .modal-card input:not([type=color]), .modal-card textarea, .modal-card select,
     .dialog input:not([type=color]), .dialog textarea, .dialog select,
     .editor-modal input:not([type=color]), .editor-modal textarea, .editor-modal select {
-      border: 1px solid #dbe3ef !important;
+      border: 1px solid #e1bfba !important;
       border-radius: 10px !important;
-      background: #f8fafc;
+      background: #fff8f6;
       padding: 10px 12px;
       transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
     }
@@ -198,9 +199,9 @@
     .dialog input:focus, .dialog textarea:focus, .dialog select:focus,
     .editor-modal input:focus, .editor-modal textarea:focus, .editor-modal select:focus {
       outline: none;
-      border-color: #6366f1 !important;
+      border-color: #971f14 !important;
       background: #fff;
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, .13);
+      box-shadow: 0 0 0 3px rgba(151, 31, 20, .13);
     }
     .modal-card input[type=color], .dialog input[type=color], .editor-modal input[type=color] {
       border-radius: 10px;
@@ -219,15 +220,22 @@
 
   </style>
   <link rel="stylesheet" href="/static/theme.css">
+  <link rel="stylesheet" href="/static/papershift.css">
 </head>
 <body data-pwa-tip="auto">
 
   <header class="app-header">
-    <div class="brand" onclick="goHome()">
-      <span class="brand-icon">▣</span> PDF Suite
+    <div class="brand" onclick="goHome()" role="link" tabindex="0" aria-label="PDF Suite home">
+      <span class="brand-icon"><span class="ms" aria-hidden="true">description</span></span> PDF Suite
     </div>
-    <button class="btn-home" id="globalHomeBtn" onclick="goHome()">🏠 <span class="hide-sm">Back to </span>Home</button>
-    <button type="button" class="pwa-install" data-pwa-install hidden title="Install PDF Suite on this device">⬇ Install app</button>
+    <nav class="ps-nav" aria-label="Primary">
+      <button type="button" data-nav="home" aria-current="page" onclick="goHome()">All tools</button>
+      <button type="button" data-nav="editor" onclick="showEditor()">Edit PDF</button>
+      <button type="button" data-nav="pdf-to-word" onclick="showConverter('pdf-to-word')">PDF to Word</button>
+      <button type="button" data-nav="compress-pdf" onclick="showConverter('compress-pdf')">Compress PDF</button>
+    </nav>
+    <button class="btn-home" id="globalHomeBtn" onclick="goHome()"><span class="ms" aria-hidden="true">home</span> <span class="hide-sm">Back to </span>Home</button>
+    <button type="button" class="pwa-install" data-pwa-install hidden title="Install PDF Suite on this device"><span class="ms" aria-hidden="true">install_mobile</span> Install app</button>
   </header>
 
   <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
@@ -235,81 +243,133 @@
   <!-- HOME VIEW -->
   <div class="app-view active" id="homeView">
     <div class="home-container">
-      <div class="home-header">
-        <span class="hero-badge"><b>21</b> tools · edit, convert, organize, secure</span>
-        <h1>Every PDF tool,<br><span>right in your pocket.</span></h1>
-        <p>Edit, convert, organize and secure your documents in a few taps.</p>
-      </div>
-      <div class="tool-discovery" aria-label="Find a tool">
-        <div class="tool-search-wrap">
-          <span class="tool-search-icon" aria-hidden="true">⌕</span>
-          <input id="toolSearch" type="search" placeholder="Search 21 tools…" aria-label="Search all tools" autocomplete="off">
+      <section class="ps-hero" aria-labelledby="heroTitle">
+        <div class="ps-hero-text">
+          <span class="ps-pill"><span class="ps-dot" aria-hidden="true"></span>21 tools · no account needed</span>
+          <h1 id="heroTitle">Every PDF tool you need, ready in seconds.</h1>
+          <p class="ps-lead">Edit, convert, organize and secure your documents in the browser, or install it as an app on your phone.</p>
+          <div class="ps-quick">
+            <span class="ps-label" id="quickLabel">Quick-switch converter:</span>
+            <div class="ps-pairs" role="group" aria-labelledby="quickLabel">
+              <button type="button" class="ps-pair" aria-pressed="true" data-tool="pdf-to-word" data-name="PDF to Word" data-from="PDF" data-to="DOCX" data-from-icon="picture_as_pdf" data-to-icon="article" data-accept=".pdf,application/pdf" data-cta="Select PDF file">PDF → DOCX</button>
+              <button type="button" class="ps-pair" aria-pressed="false" data-tool="word-to-pdf" data-name="Word to PDF" data-from="DOCX" data-to="PDF" data-from-icon="article" data-to-icon="picture_as_pdf" data-accept=".doc,.docx" data-cta="Select Word file">DOCX → PDF</button>
+              <button type="button" class="ps-pair" aria-pressed="false" data-tool="pdf-to-images" data-name="PDF to Images" data-from="PDF" data-to="JPG" data-from-icon="picture_as_pdf" data-to-icon="image" data-accept=".pdf,application/pdf" data-cta="Select PDF file">PDF → JPG</button>
+              <button type="button" class="ps-pair" aria-pressed="false" data-tool="images-to-pdf" data-name="Images to PDF" data-from="JPG" data-to="PDF" data-from-icon="image" data-to-icon="picture_as_pdf" data-accept="image/*" data-multiple="1" data-cta="Select images">JPG → PDF</button>
+              <button type="button" class="ps-pair" aria-pressed="false" data-tool="compress-pdf" data-name="Compress PDF" data-from="PDF" data-to="SMALLER" data-from-icon="picture_as_pdf" data-to-icon="compress" data-accept=".pdf,application/pdf" data-cta="Select PDF file">COMPRESS</button>
+            </div>
+          </div>
         </div>
-        <div class="tool-tabs" role="tablist" aria-label="Tool categories">
-          <button class="tool-tab active" type="button" role="tab" aria-selected="true" data-category="all">All</button>
-          <button class="tool-tab" type="button" role="tab" aria-selected="false" data-category="pdf">Edit</button>
-          <button class="tool-tab" type="button" role="tab" aria-selected="false" data-category="organize">Organize</button>
-          <button class="tool-tab" type="button" role="tab" aria-selected="false" data-category="convert">Convert</button>
-          <button class="tool-tab" type="button" role="tab" aria-selected="false" data-category="ai">AI tools</button>
-          <button class="tool-tab" type="button" role="tab" aria-selected="false" data-category="security">Security</button>
-          <button class="tool-tab" type="button" role="tab" aria-selected="false" data-category="image">Image</button>
+        <div class="ps-drop-card">
+          <div class="ps-drop" id="heroDrop">
+            <div class="ps-emblem" aria-hidden="true">
+              <span class="ps-doc ps-doc-from"><span class="ms" id="heroFromIcon">picture_as_pdf</span><span id="heroFrom">PDF</span></span>
+              <span class="ms ps-emblem-arrow">arrow_forward</span>
+              <span class="ps-doc ps-doc-to"><span class="ms" id="heroToIcon">article</span><span id="heroTo">DOCX</span></span>
+            </div>
+            <div>
+              <h2>Drop file here</h2>
+              <p>Up to 50 MB · Opens in <b id="heroToolName">PDF to Word</b></p>
+            </div>
+            <div class="ps-drop-actions">
+              <label class="ps-btn ps-btn-primary" for="heroFile">
+                <span class="ms" aria-hidden="true">upload_file</span><span id="heroCta">Select PDF file</span>
+              </label>
+              <input id="heroFile" type="file" class="ps-sr-only" accept=".pdf,application/pdf">
+              <button type="button" class="ps-btn ps-btn-secondary" id="heroOpen">Open the tool</button>
+            </div>
+            <p class="ps-drop-note" id="heroNote" role="status"></p>
+          </div>
         </div>
-      </div>
-      <button type="button" class="tool-feature" id="toolFeature" onclick="showTailor()">
-        <span class="tool-feature-icon" aria-hidden="true">✨</span>
-        <span class="tool-feature-text"><b>AI Resume Tailor</b><span>Match your resume to any job in seconds</span></span>
-        <span class="tool-feature-go">Try</span>
-      </button>
-      <div class="tool-grid" id="toolGrid">
-        <section class="tool-section" data-group="pdf">
-          <h2 class="tool-group" data-group="pdf"><span class="tool-group-dot" aria-hidden="true"></span>Edit<span class="tool-group-count">2</span></h2>
-          <div class="tool-card" data-category="pdf" onclick="showEditor()"><div class="tool-icon icon-purple">✏️</div><h3>Edit PDF</h3><p>Add text, images, shapes to a PDF.</p></div>
-          <div class="tool-card" data-category="pdf" onclick="window.location.href='/edit-existing-text'"><div class="tool-icon icon-orange">📝</div><h3>Edit Existing Text</h3><p>Find and replace text already inside a PDF.</p></div>
-        </section>
-        <section class="tool-section" data-group="ai">
-          <h2 class="tool-group" data-group="ai"><span class="tool-group-dot" aria-hidden="true"></span>AI tools<span class="tool-group-count">3</span></h2>
-          <div class="tool-card" data-category="ai" onclick="showTailor()"><div class="tool-icon icon-purple">✨</div><h3>AI Resume Tailor</h3><p>Optimize your resume to match a Job Description.</p></div>
-          <div class="tool-card" data-category="ai" onclick="showSummarize()"><div class="tool-icon icon-purple">🤖</div><h3>Summarize PDF</h3><p>Get a concise summary of any long document.</p></div>
-          <div class="tool-card" data-category="ai" onclick="showAts()"><div class="tool-icon icon-purple">🧠</div><h3>ATS Compatibility</h3><p>Analyze your resume against Applicant Tracking Systems.</p></div>
-        </section>
-        <section class="tool-section" data-group="organize">
-          <h2 class="tool-group" data-group="organize"><span class="tool-group-dot" aria-hidden="true"></span>Organize<span class="tool-group-count">5</span></h2>
-          <div class="tool-card" data-category="organize" onclick="showConverter('merge-pdf')"><div class="tool-icon icon-red">🔗</div><h3>Merge PDFs</h3><p>Combine multiple PDFs into one.</p></div>
-          <div class="tool-card" data-category="organize" onclick="showConverter('compress-pdf')"><div class="tool-icon icon-green">🗜️</div><h3>Compress PDF</h3><p>Reduce PDF file size for easier sharing.</p></div>
-          <div class="tool-card" data-category="organize" onclick="showConverter('split-pdf')"><div class="tool-icon icon-orange">✂️</div><h3>Split PDF</h3><p>Extract page ranges into separate PDF files.</p></div>
-          <div class="tool-card" data-category="organize" onclick="showConverter('rotate-pdf')"><div class="tool-icon icon-blue">🔄</div><h3>Rotate Pages</h3><p>Rotate all pages or selected pages in a PDF.</p></div>
-          <div class="tool-card" data-category="organize" onclick="showConverter('reorder-pdf')"><div class="tool-icon icon-purple">↕️</div><h3>Reorder Pages</h3><p>Change the page sequence of a PDF.</p></div>
-        </section>
-        <section class="tool-section" data-group="convert">
-          <h2 class="tool-group" data-group="convert"><span class="tool-group-dot" aria-hidden="true"></span>Convert<span class="tool-group-count">6</span></h2>
-          <div class="tool-card" data-category="convert" onclick="showConverter('word-to-pdf')"><div class="tool-icon icon-blue">📄</div><h3>Word to PDF</h3><p>Convert DOC and DOCX to PDF.</p></div>
-          <div class="tool-card" data-category="convert" onclick="showConverter('pdf-to-word')"><div class="tool-icon icon-blue">📝</div><h3>PDF to Word</h3><p>Convert PDF to DOCX.</p></div>
-          <div class="tool-card" data-category="convert" onclick="showConverter('excel-to-pdf')"><div class="tool-icon icon-green">📊</div><h3>Excel to PDF</h3><p>Convert spreadsheets to PDF.</p></div>
-          <div class="tool-card" data-category="convert" onclick="showConverter('powerpoint-to-pdf')"><div class="tool-icon icon-orange">📽️</div><h3>PowerPoint to PDF</h3><p>Convert presentations to PDF.</p></div>
-          <div class="tool-card" data-category="convert" onclick="showConverter('images-to-pdf')"><div class="tool-icon icon-orange">🖼️</div><h3>Images to PDF</h3><p>Combine images into a PDF.</p></div>
-          <div class="tool-card" data-category="convert" onclick="showConverter('pdf-to-images')"><div class="tool-icon icon-blue">📸</div><h3>PDF to Images</h3><p>Export PDF pages as images.</p></div>
-        </section>
-        <section class="tool-section" data-group="image">
-          <h2 class="tool-group" data-group="image"><span class="tool-group-dot" aria-hidden="true"></span>Image<span class="tool-group-count">3</span></h2>
-          <div class="tool-card" data-category="image" onclick="showEnhance()"><div class="tool-icon icon-pink">✨</div><h3>Enhance Image</h3><p>Adjust brightness, contrast, color, and sharpness of any image.</p></div>
-          <div class="tool-card" data-category="image" onclick="showRemoveBg()"><div class="tool-icon icon-gray">✂️</div><h3>Remove Background</h3><p>Tap the background, draw a box around the subject, or let AI do it.</p></div>
-          <div class="tool-card" data-category="image" onclick="showConverter('image-to-image')"><div class="tool-icon icon-gray">🔄</div><h3>Image to Image</h3><p>Convert between image formats.</p></div>
-        </section>
-        <section class="tool-section" data-group="security">
-          <h2 class="tool-group" data-group="security"><span class="tool-group-dot" aria-hidden="true"></span>Security<span class="tool-group-count">2</span></h2>
-          <div class="tool-card" data-category="security" onclick="showProtect()"><div class="tool-icon icon-red">🔒</div><h3>Protect PDF</h3><p>Encrypt your PDF with a password to secure it.</p></div>
-          <div class="tool-card" data-category="security" onclick="showUnlock()"><div class="tool-icon icon-green">🔓</div><h3>Unlock PDF</h3><p>Remove password protection from a PDF.</p></div>
-        </section>
-      </div>
-      <div class="tool-empty" id="toolEmpty" role="status">No tools found. Try another search or category.</div>
-      <p class="home-help"><a href="/check">Having trouble uploading? Run the connection check</a></p>
+      </section>
+
+      <section class="ps-tools" id="toolsSection" aria-labelledby="toolsTitle">
+        <div class="ps-tools-head">
+          <div>
+            <h2 id="toolsTitle">Choose a tool</h2>
+            <p>Pick any tool to open its workspace.</p>
+          </div>
+          <div class="tool-search-wrap">
+            <span class="ms tool-search-icon" aria-hidden="true">search</span>
+            <input id="toolSearch" type="search" placeholder="Search 21 tools…" aria-label="Search all tools" autocomplete="off">
+          </div>
+        </div>
+        <div class="tool-discovery" aria-label="Find a tool">
+          <div class="tool-tabs" role="tablist" aria-label="Tool categories">
+            <button class="tool-tab active" type="button" role="tab" aria-selected="true" data-category="all">All tools</button>
+            <button class="tool-tab" type="button" role="tab" aria-selected="false" data-category="pdf">Edit</button>
+            <button class="tool-tab" type="button" role="tab" aria-selected="false" data-category="organize">Organize</button>
+            <button class="tool-tab" type="button" role="tab" aria-selected="false" data-category="convert">Convert</button>
+            <button class="tool-tab" type="button" role="tab" aria-selected="false" data-category="ai">AI tools</button>
+            <button class="tool-tab" type="button" role="tab" aria-selected="false" data-category="security">Security</button>
+            <button class="tool-tab" type="button" role="tab" aria-selected="false" data-category="image">Image</button>
+          </div>
+        </div>
+        <button type="button" class="tool-feature" id="toolFeature" onclick="showTailor()" hidden>
+          <span class="tool-feature-icon ms" aria-hidden="true">auto_awesome</span>
+          <span class="tool-feature-text"><b>AI Resume Tailor</b><span>Match your resume to any job in seconds</span></span>
+          <span class="tool-feature-go">Try</span>
+        </button>
+        <div class="tool-grid" id="toolGrid">
+          <section class="tool-section" data-group="pdf">
+            <h2 class="tool-group" data-group="pdf">Edit<span class="tool-group-count">2</span></h2>
+            <div class="tool-card" data-category="pdf" role="button" tabindex="0" onclick="showEditor()"><div class="tc-top"><div class="tool-icon tone-red"><span class="ms" aria-hidden="true">edit_document</span></div><span class="tc-badge">Popular</span></div><div class="tc-text"><h3>Edit PDF</h3><p>Add text, images and shapes to a PDF.</p></div><div class="tc-foot"><span class="tc-chip">EDIT</span><span class="ms tc-arrow" aria-hidden="true">arrow_forward</span></div></div>
+            <div class="tool-card" data-category="pdf" role="button" tabindex="0" onclick="window.location.href='/edit-existing-text'"><div class="tc-top"><div class="tool-icon tone-red"><span class="ms" aria-hidden="true">edit_note</span></div></div><div class="tc-text"><h3>Edit Existing Text</h3><p>Find and replace text already inside a PDF.</p></div><div class="tc-foot"><span class="tc-chip">EDIT</span><span class="ms tc-arrow" aria-hidden="true">arrow_forward</span></div></div>
+          </section>
+          <section class="tool-section" data-group="ai">
+            <h2 class="tool-group" data-group="ai">AI tools<span class="tool-group-count">3</span></h2>
+            <div class="tool-card" data-category="ai" role="button" tabindex="0" onclick="showTailor()"><div class="tc-top"><div class="tool-icon tone-blue"><span class="ms" aria-hidden="true">auto_awesome</span></div></div><div class="tc-text"><h3>AI Resume Tailor</h3><p>Optimize your resume to match a job description.</p></div><div class="tc-foot"><span class="tc-chip">AI</span><span class="ms tc-arrow" aria-hidden="true">arrow_forward</span></div></div>
+            <div class="tool-card" data-category="ai" role="button" tabindex="0" onclick="showSummarize()"><div class="tc-top"><div class="tool-icon tone-blue"><span class="ms" aria-hidden="true">summarize</span></div></div><div class="tc-text"><h3>Summarize PDF</h3><p>Get a concise summary of any long document.</p></div><div class="tc-foot"><span class="tc-chip">AI</span><span class="ms tc-arrow" aria-hidden="true">arrow_forward</span></div></div>
+            <div class="tool-card" data-category="ai" role="button" tabindex="0" onclick="showAts()"><div class="tc-top"><div class="tool-icon tone-blue"><span class="ms" aria-hidden="true">fact_check</span></div></div><div class="tc-text"><h3>ATS Compatibility</h3><p>Check your resume against applicant tracking systems.</p></div><div class="tc-foot"><span class="tc-chip">AI</span><span class="ms tc-arrow" aria-hidden="true">arrow_forward</span></div></div>
+          </section>
+          <section class="tool-section" data-group="organize">
+            <h2 class="tool-group" data-group="organize">Organize<span class="tool-group-count">5</span></h2>
+            <div class="tool-card" data-category="organize" role="button" tabindex="0" onclick="showConverter('merge-pdf')"><div class="tc-top"><div class="tool-icon tone-red"><span class="ms" aria-hidden="true">call_merge</span></div></div><div class="tc-text"><h3>Merge PDFs</h3><p>Combine multiple PDFs into one.</p></div><div class="tc-foot"><span class="tc-chip">PDF + PDF</span><span class="ms tc-arrow" aria-hidden="true">arrow_forward</span></div></div>
+            <div class="tool-card" data-category="organize" role="button" tabindex="0" onclick="showConverter('compress-pdf')"><div class="tc-top"><div class="tool-icon tone-green"><span class="ms" aria-hidden="true">compress</span></div><span class="tc-badge">Popular</span></div><div class="tc-text"><h3>Compress PDF</h3><p>Reduce PDF file size for easier sharing.</p></div><div class="tc-foot"><span class="tc-chip">OPTIMIZE</span><span class="ms tc-arrow" aria-hidden="true">arrow_forward</span></div></div>
+            <div class="tool-card" data-category="organize" role="button" tabindex="0" onclick="showConverter('split-pdf')"><div class="tc-top"><div class="tool-icon tone-red"><span class="ms" aria-hidden="true">call_split</span></div></div><div class="tc-text"><h3>Split PDF</h3><p>Extract page ranges into separate PDF files.</p></div><div class="tc-foot"><span class="tc-chip">PAGES</span><span class="ms tc-arrow" aria-hidden="true">arrow_forward</span></div></div>
+            <div class="tool-card" data-category="organize" role="button" tabindex="0" onclick="showConverter('rotate-pdf')"><div class="tc-top"><div class="tool-icon tone-red"><span class="ms" aria-hidden="true">rotate_right</span></div></div><div class="tc-text"><h3>Rotate Pages</h3><p>Rotate all pages or selected pages in a PDF.</p></div><div class="tc-foot"><span class="tc-chip">PAGES</span><span class="ms tc-arrow" aria-hidden="true">arrow_forward</span></div></div>
+            <div class="tool-card" data-category="organize" role="button" tabindex="0" onclick="showConverter('reorder-pdf')"><div class="tc-top"><div class="tool-icon tone-red"><span class="ms" aria-hidden="true">swap_vert</span></div></div><div class="tc-text"><h3>Reorder Pages</h3><p>Change the page sequence of a PDF.</p></div><div class="tc-foot"><span class="tc-chip">PAGES</span><span class="ms tc-arrow" aria-hidden="true">arrow_forward</span></div></div>
+          </section>
+          <section class="tool-section" data-group="convert">
+            <h2 class="tool-group" data-group="convert">Convert<span class="tool-group-count">6</span></h2>
+            <div class="tool-card" data-category="convert" role="button" tabindex="0" onclick="showConverter('word-to-pdf')"><div class="tc-top"><div class="tool-icon tone-blue"><span class="ms" aria-hidden="true">picture_as_pdf</span></div></div><div class="tc-text"><h3>Word to PDF</h3><p>Convert DOC and DOCX to PDF.</p></div><div class="tc-foot"><span class="tc-chip">DOCX → PDF</span><span class="ms tc-arrow" aria-hidden="true">arrow_forward</span></div></div>
+            <div class="tool-card" data-category="convert" role="button" tabindex="0" onclick="showConverter('pdf-to-word')"><div class="tc-top"><div class="tool-icon tone-red"><span class="ms" aria-hidden="true">article</span></div><span class="tc-badge">Popular</span></div><div class="tc-text"><h3>PDF to Word</h3><p>Convert PDF to an editable DOCX.</p></div><div class="tc-foot"><span class="tc-chip">PDF → DOCX</span><span class="ms tc-arrow" aria-hidden="true">arrow_forward</span></div></div>
+            <div class="tool-card" data-category="convert" role="button" tabindex="0" onclick="showConverter('excel-to-pdf')"><div class="tc-top"><div class="tool-icon tone-teal"><span class="ms" aria-hidden="true">table_chart</span></div></div><div class="tc-text"><h3>Excel to PDF</h3><p>Convert spreadsheets to PDF.</p></div><div class="tc-foot"><span class="tc-chip">XLSX → PDF</span><span class="ms tc-arrow" aria-hidden="true">arrow_forward</span></div></div>
+            <div class="tool-card" data-category="convert" role="button" tabindex="0" onclick="showConverter('powerpoint-to-pdf')"><div class="tc-top"><div class="tool-icon tone-orange"><span class="ms" aria-hidden="true">slideshow</span></div></div><div class="tc-text"><h3>PowerPoint to PDF</h3><p>Convert presentations to PDF.</p></div><div class="tc-foot"><span class="tc-chip">PPTX → PDF</span><span class="ms tc-arrow" aria-hidden="true">arrow_forward</span></div></div>
+            <div class="tool-card" data-category="convert" role="button" tabindex="0" onclick="showConverter('images-to-pdf')"><div class="tc-top"><div class="tool-icon tone-blue"><span class="ms" aria-hidden="true">add_photo_alternate</span></div></div><div class="tc-text"><h3>Images to PDF</h3><p>Combine images into a PDF.</p></div><div class="tc-foot"><span class="tc-chip">JPG → PDF</span><span class="ms tc-arrow" aria-hidden="true">arrow_forward</span></div></div>
+            <div class="tool-card" data-category="convert" role="button" tabindex="0" onclick="showConverter('pdf-to-images')"><div class="tc-top"><div class="tool-icon tone-red"><span class="ms" aria-hidden="true">image</span></div></div><div class="tc-text"><h3>PDF to Images</h3><p>Export PDF pages as images.</p></div><div class="tc-foot"><span class="tc-chip">PDF → JPG</span><span class="ms tc-arrow" aria-hidden="true">arrow_forward</span></div></div>
+          </section>
+          <section class="tool-section" data-group="image">
+            <h2 class="tool-group" data-group="image">Image<span class="tool-group-count">3</span></h2>
+            <div class="tool-card" data-category="image" role="button" tabindex="0" onclick="showEnhance()"><div class="tc-top"><div class="tool-icon tone-orange"><span class="ms" aria-hidden="true">tune</span></div></div><div class="tc-text"><h3>Enhance Image</h3><p>Adjust brightness, contrast, color and sharpness of any image.</p></div><div class="tc-foot"><span class="tc-chip">IMAGE</span><span class="ms tc-arrow" aria-hidden="true">arrow_forward</span></div></div>
+            <div class="tool-card" data-category="image" role="button" tabindex="0" onclick="showRemoveBg()"><div class="tc-top"><div class="tool-icon tone-orange"><span class="ms" aria-hidden="true">content_cut</span></div></div><div class="tc-text"><h3>Remove Background</h3><p>Tap the background, draw a box around the subject, or let AI do it.</p></div><div class="tc-foot"><span class="tc-chip">IMAGE</span><span class="ms tc-arrow" aria-hidden="true">arrow_forward</span></div></div>
+            <div class="tool-card" data-category="image" role="button" tabindex="0" onclick="showConverter('image-to-image')"><div class="tc-top"><div class="tool-icon tone-orange"><span class="ms" aria-hidden="true">photo_library</span></div></div><div class="tc-text"><h3>Image to Image</h3><p>Convert between image formats.</p></div><div class="tc-foot"><span class="tc-chip">PNG ↔ JPG</span><span class="ms tc-arrow" aria-hidden="true">arrow_forward</span></div></div>
+          </section>
+          <section class="tool-section" data-group="security">
+            <h2 class="tool-group" data-group="security">Security<span class="tool-group-count">2</span></h2>
+            <div class="tool-card" data-category="security" role="button" tabindex="0" onclick="showProtect()"><div class="tc-top"><div class="tool-icon tone-green"><span class="ms" aria-hidden="true">lock</span></div></div><div class="tc-text"><h3>Protect PDF</h3><p>Encrypt your PDF with a password to secure it.</p></div><div class="tc-foot"><span class="tc-chip">ENCRYPT</span><span class="ms tc-arrow" aria-hidden="true">arrow_forward</span></div></div>
+            <div class="tool-card" data-category="security" role="button" tabindex="0" onclick="showUnlock()"><div class="tc-top"><div class="tool-icon tone-green"><span class="ms" aria-hidden="true">lock_open</span></div></div><div class="tc-text"><h3>Unlock PDF</h3><p>Remove password protection from a PDF.</p></div><div class="tc-foot"><span class="tc-chip">DECRYPT</span><span class="ms tc-arrow" aria-hidden="true">arrow_forward</span></div></div>
+          </section>
+        </div>
+        <div class="tool-empty" id="toolEmpty" role="status">No tools found. Try another search or category.</div>
+      </section>
+
+      <section class="ps-trust" aria-label="Why use PDF Suite">
+        <div class="ps-trust-card"><span class="ps-trust-icon ms" aria-hidden="true">bolt</span><div><h3>No account needed</h3><p>Open a tool, add your file and download the result right away.</p></div></div>
+        <div class="ps-trust-card"><span class="ps-trust-icon ms" aria-hidden="true">devices</span><div><h3>Phone and computer</h3><p>Every tool works on both, and you can install it as an app.</p></div></div>
+        <div class="ps-trust-card"><span class="ps-trust-icon ms" aria-hidden="true">verified_user</span><div><h3>Password protection</h3><p>Lock a PDF with a password, or unlock one you own.</p></div></div>
+      </section>
+
+      <footer class="ps-footer">
+        <p>PDF Suite · Everyday document tools</p>
+        <nav aria-label="Footer"><a href="/check">Having trouble uploading? Run the connection check</a></nav>
+      </footer>
     </div>
     <nav class="home-tabbar" aria-label="Jump to a tool category">
-      <button type="button" class="active" data-jump="all"><span aria-hidden="true">🏠</span>Home</button>
-      <button type="button" data-jump="pdf"><span aria-hidden="true">✏️</span>Edit</button>
-      <button type="button" data-jump="convert"><span aria-hidden="true">🔄</span>Convert</button>
-      <button type="button" data-jump="ai"><span aria-hidden="true">✨</span>AI</button>
-      <button type="button" data-jump="image"><span aria-hidden="true">🖼️</span>Image</button>
+      <button type="button" class="active" data-jump="all"><span class="ms" aria-hidden="true">home</span>Home</button>
+      <button type="button" data-jump="pdf"><span class="ms" aria-hidden="true">edit_document</span>Edit</button>
+      <button type="button" data-jump="convert"><span class="ms" aria-hidden="true">swap_horiz</span>Convert</button>
+      <button type="button" data-jump="ai"><span class="ms" aria-hidden="true">auto_awesome</span>AI</button>
+      <button type="button" data-jump="image"><span class="ms" aria-hidden="true">image</span>Image</button>
     </nav>
   </div>
 
@@ -319,39 +379,39 @@
       <aside class="sidebar" id="sidebar">
         <button class="sidebar-close" id="sidebarClose">✕</button>
         <div class="sidebar-title" style="display:flex; justify-content:space-between; align-items:center;">
-          <span>📄 PDF Annotator</span>
-          <button class="btn btn-ghost" id="newDocBtn" style="display:none; padding:4px 8px; min-height:auto; font-size:12px; border:1px solid #e2e8f0; cursor:pointer;">➕ New</button>
+          <span class="ps-title-ico"><span class="ms" aria-hidden="true">edit_document</span> Edit PDF</span>
+          <button class="btn btn-ghost" id="newDocBtn" style="display:none; padding:4px 8px; min-height:auto; font-size:12px; border:1px solid #ecd3ce; cursor:pointer;"><span class="ms" aria-hidden="true">add</span> New</button>
         </div>
 
         <div class="upload-zone" id="uploadArea">
-          <span class="icon">📤</span>
+          <span class="icon ms" aria-hidden="true">upload_file</span>
           <p>Drop PDF here or click to browse</p>
           <input id="fileInput" type="file" accept="application/pdf,.pdf">
         </div>
 
         <div id="tools" hidden style="display:flex; flex-direction:column; gap:14px;">
-          <div class="tool-section-title">🛠️ Tools</div>
+          <div class="tool-section-title">Tools</div>
           <div class="tool-grid-sidebar">
-            <button class="btn btn-primary" id="addTextBtn">✏️ Add Text</button>
-            <button class="btn btn-primary" id="addShapeBtn">⬛ Add Shape</button>
-            <button class="btn btn-primary" id="addImageBtn">🖼️ Add Image</button>
-            <button class="btn" id="undoBtn">↶ Undo</button>
-            <button class="btn" id="redoBtn">↷ Redo</button>
-            <button class="btn btn-danger" id="deleteSelectedBtn">🗑️ Delete</button>
-            <button class="btn" id="clearBtn" style="grid-column: span 2;">🧹 Clear All</button>
+            <button class="btn btn-primary" id="addTextBtn"><span class="ms" aria-hidden="true">title</span> Add Text</button>
+            <button class="btn btn-primary" id="addShapeBtn"><span class="ms" aria-hidden="true">crop_square</span> Add Shape</button>
+            <button class="btn btn-primary" id="addImageBtn"><span class="ms" aria-hidden="true">add_photo_alternate</span> Add Image</button>
+            <button class="btn" id="undoBtn"><span class="ms" aria-hidden="true">undo</span> Undo</button>
+            <button class="btn" id="redoBtn"><span class="ms" aria-hidden="true">redo</span> Redo</button>
+            <button class="btn btn-danger" id="deleteSelectedBtn"><span class="ms" aria-hidden="true">delete</span> Delete</button>
+            <button class="btn" id="clearBtn" style="grid-column: span 2;"><span class="ms" aria-hidden="true">clear_all</span> Clear All</button>
           </div>
 
           <div class="selection-info" id="selectionInfo">Nothing selected.</div>
           <div class="status-bar" id="status"></div>
 
-          <div class="tool-section-title">📥 Export</div>
-          <button class="btn btn-success" style="width:100%;" id="downloadBtn">⬇️ Download PDF</button>
+          <div class="tool-section-title">Export</div>
+          <button class="btn btn-success" style="width:100%;" id="downloadBtn"><span class="ms" aria-hidden="true">download</span> Download PDF</button>
         </div>
       </aside>
 
       <main class="main">
         <header class="toolbar" id="toolbar" hidden>
-          <button class="btn tools-toggle" id="toolsToggle" type="button" aria-controls="sidebar">🛠️ Tools</button>
+          <button class="btn tools-toggle" id="toolsToggle" type="button" aria-controls="sidebar"><span class="ms" aria-hidden="true">build</span> Tools</button>
           <div class="page-nav">
             <button class="btn" id="prevBtn" style="padding:4px 10px;">‹</button>
             <span><b id="pageNum">1</b> / <span id="pageCount">0</span></span>
@@ -359,7 +419,7 @@
           </div>
           <input id="pageInput" type="number" min="1" value="1">
           <span class="spacer"></span>
-          <button class="btn dock-download" id="dockDownload" type="button">⬇ Download</button>
+          <button class="btn dock-download" id="dockDownload" type="button"><span class="ms" aria-hidden="true">download</span> Download</button>
           <div class="tool-grid-sidebar" style="width:110px;">
             <button class="btn" id="zoomOut" style="padding:4px;">−</button>
             <button class="btn" id="zoomIn" style="padding:4px;">+</button>
@@ -367,15 +427,15 @@
         </header>
 
         <nav class="edit-dock" id="editDock" hidden aria-label="Editing tools">
-          <button type="button" data-dock="addTextBtn"><span aria-hidden="true">T</span>Text</button>
-          <button type="button" data-dock="addShapeBtn"><span aria-hidden="true">⬛</span>Shape</button>
-          <button type="button" data-dock="addImageBtn"><span aria-hidden="true">🖼️</span>Image</button>
-          <button type="button" data-dock="undoBtn" id="dockUndo"><span aria-hidden="true">↶</span>Undo</button>
-          <button type="button" id="dockMore"><span aria-hidden="true">⋯</span>More</button>
+          <button type="button" data-dock="addTextBtn"><span class="ms" aria-hidden="true">title</span>Text</button>
+          <button type="button" data-dock="addShapeBtn"><span class="ms" aria-hidden="true">crop_square</span>Shape</button>
+          <button type="button" data-dock="addImageBtn"><span class="ms" aria-hidden="true">add_photo_alternate</span>Image</button>
+          <button type="button" data-dock="undoBtn" id="dockUndo"><span class="ms" aria-hidden="true">undo</span>Undo</button>
+          <button type="button" id="dockMore"><span class="ms" aria-hidden="true">more_horiz</span>More</button>
         </nav>
         <section class="viewer-wrap" id="viewerWrap">
           <div class="empty-state" onclick="document.getElementById('fileInput').click()">
-            <span class="icon">📄</span>
+            <span class="icon ms">description</span>
             <p>Upload a PDF to get started</p>
           </div>
         </section>
@@ -392,16 +452,16 @@
   <div class="app-view" id="protectView" data-tool-page data-input="protectFileInput" data-zone="protectUploadZone" data-run="runProtectBtn" data-status="protectStatus" style="justify-content:center; overflow-y:auto; padding:40px 20px 80px 20px;">
     <div class="card-panel" style="max-width:600px; width:100%; height:fit-content;">
       <h2 style="font-size:24px; font-weight:700; margin-bottom:8px;">🔒 Protect PDF</h2>
-      <p style="color:#64748b; margin-bottom:24px;">Encrypt your PDF file with a password.</p>
+      <p style="color:#6e5551; margin-bottom:24px;">Encrypt your PDF file with a password.</p>
       
       <div class="upload-zone" id="protectUploadZone" style="margin-bottom:20px;">
-        <span class="icon">📤</span>
-        <p style="font-weight:600; color:#334155;" id="protectFileName">Click to upload a PDF</p>
+        <span class="icon ms" aria-hidden="true">upload_file</span>
+        <p style="font-weight:600; color:#59413d;" id="protectFileName">Click to upload a PDF</p>
         <input type="file" id="protectFileInput" accept=".pdf" style="display:none;">
       </div>
       
       <label style="display:block; font-weight:600; font-size:14px; margin-bottom:8px;">Enter Password</label>
-      <input type="password" id="protectPassword" placeholder="Enter a strong password" style="width:100%; padding:12px; border:1px solid #e2e8f0; border-radius:8px; font-family:inherit; margin-bottom:20px;">
+      <input type="password" id="protectPassword" placeholder="Enter a strong password" style="width:100%; padding:12px; border:1px solid #ecd3ce; border-radius:8px; font-family:inherit; margin-bottom:20px;">
       
       <button class="btn btn-primary" id="runProtectBtn" style="width:100%; padding:12px; font-size:16px;" disabled>Encrypt & Download</button>
       <div id="protectStatus" style="margin-top:15px; text-align:center; font-weight:600;"></div>
@@ -412,16 +472,16 @@
   <div class="app-view" id="unlockView" data-tool-page data-input="unlockFileInput" data-zone="unlockUploadZone" data-run="runUnlockBtn" data-status="unlockStatus" style="justify-content:center; overflow-y:auto; padding:40px 20px 80px 20px;">
     <div class="card-panel" style="max-width:600px; width:100%; height:fit-content;">
       <h2 style="font-size:24px; font-weight:700; margin-bottom:8px;">🔓 Unlock PDF</h2>
-      <p style="color:#64748b; margin-bottom:24px;">Remove password protection from a PDF.</p>
+      <p style="color:#6e5551; margin-bottom:24px;">Remove password protection from a PDF.</p>
       
       <div class="upload-zone" id="unlockUploadZone" style="margin-bottom:20px;">
-        <span class="icon">📤</span>
-        <p style="font-weight:600; color:#334155;" id="unlockFileName">Click to upload an encrypted PDF</p>
+        <span class="icon ms" aria-hidden="true">upload_file</span>
+        <p style="font-weight:600; color:#59413d;" id="unlockFileName">Click to upload an encrypted PDF</p>
         <input type="file" id="unlockFileInput" accept=".pdf" style="display:none;">
       </div>
       
       <label style="display:block; font-weight:600; font-size:14px; margin-bottom:8px;">Enter Current Password</label>
-      <input type="password" id="unlockPassword" placeholder="Enter the PDF password" style="width:100%; padding:12px; border:1px solid #e2e8f0; border-radius:8px; font-family:inherit; margin-bottom:20px;">
+      <input type="password" id="unlockPassword" placeholder="Enter the PDF password" style="width:100%; padding:12px; border:1px solid #ecd3ce; border-radius:8px; font-family:inherit; margin-bottom:20px;">
       
       <button class="btn btn-primary" id="runUnlockBtn" style="width:100%; padding:12px; font-size:16px;" disabled>Remove Password</button>
       <div id="unlockStatus" style="margin-top:15px; text-align:center; font-weight:600;"></div>
@@ -435,11 +495,11 @@
       <!-- Controls -->
       <div class="card-panel">
         <h2 style="font-size:24px; font-weight:700; margin-bottom:8px;">✨ Enhance Image</h2>
-        <p style="color:#64748b; margin-bottom:20px;">Upload an image and adjust the sliders below.</p>
+        <p style="color:#6e5551; margin-bottom:20px;">Upload an image and adjust the sliders below.</p>
         
         <div class="upload-zone" id="enhanceUploadZone" style="margin-bottom:20px; padding: 20px;">
-          <span class="icon" style="font-size:30px;">📤</span>
-          <p style="font-weight:600; color:#334155; font-size:14px;" id="enhanceFileName">Click to upload an image</p>
+          <span class="icon ms" aria-hidden="true">upload_file</span>
+          <p style="font-weight:600; color:#59413d; font-size:14px;" id="enhanceFileName">Click to upload an image</p>
           <input type="file" id="enhanceFileInput" accept="image/*" style="display:none;">
         </div>
         
@@ -469,9 +529,9 @@
       <!-- Preview -->
       <div class="card-panel" style="display:flex; flex-direction:column; height:100%;">
         <h3 style="font-size:16px; font-weight:700; margin-bottom:12px;">Original Preview</h3>
-        <div style="flex:1; background:#f1f5f9; border-radius:12px; display:flex; align-items:center; justify-content:center; overflow:hidden; min-height:300px; border:1px solid #e2e8f0;">
+        <div style="flex:1; background:#fff0ee; border-radius:12px; display:flex; align-items:center; justify-content:center; overflow:hidden; min-height:300px; border:1px solid #ecd3ce;">
           <img id="enhancePreviewImg" style="max-width:100%; max-height:400px; display:none; object-fit:contain;" />
-          <span id="enhancePreviewPlaceholder" style="color:#94a3b8;">No image uploaded</span>
+          <span id="enhancePreviewPlaceholder" style="color:#8d716c;">No image uploaded</span>
         </div>
       </div>
     </div>
@@ -484,25 +544,25 @@
       <!-- Controls -->
       <div class="card-panel">
         <h2 style="font-size:24px; font-weight:700; margin-bottom:8px;">✂️ Remove Background</h2>
-        <p style="color:#64748b; margin-bottom:20px;">Tap the background, draw a box around the subject, or let AI do it. You get a transparent PNG.</p>
+        <p style="color:#6e5551; margin-bottom:20px;">Tap the background, draw a box around the subject, or let AI do it. You get a transparent PNG.</p>
         
         <div class="upload-zone" id="removeBgUploadZone" style="margin-bottom:20px;">
-          <span class="icon">📤</span>
-          <p style="font-weight:600; color:#334155;" id="removeBgFileName">Click to upload an image</p>
+          <span class="icon ms" aria-hidden="true">upload_file</span>
+          <p style="font-weight:600; color:#59413d;" id="removeBgFileName">Click to upload an image</p>
           <input type="file" id="removeBgFileInput" accept="image/*" style="display:none;">
         </div>
         
         <button class="btn btn-primary" id="runRemoveBgBtn" style="width:100%; padding:12px; font-size:16px;" disabled>Remove Background</button>
         <div id="removeBgStatus" style="margin-top:15px; text-align:center; font-weight:600;"></div>
-        <div style="font-size:12px; color:#94a3b8; text-align:center; margin-top:10px;">Note: AI processing may take 5-10 seconds.</div>
+        <div style="font-size:12px; color:#8d716c; text-align:center; margin-top:10px;">Note: AI processing may take 5-10 seconds.</div>
       </div>
 
       <!-- Preview -->
       <div class="card-panel" style="display:flex; flex-direction:column; height:100%;">
         <h3 style="font-size:16px; font-weight:700; margin-bottom:12px;">Result Preview</h3>
-        <div class="checkerboard" style="flex:1; border-radius:12px; display:flex; align-items:center; justify-content:center; overflow:hidden; min-height:300px; border:1px solid #e2e8f0;">
+        <div class="checkerboard" style="flex:1; border-radius:12px; display:flex; align-items:center; justify-content:center; overflow:hidden; min-height:300px; border:1px solid #ecd3ce;">
           <img id="removeBgPreviewImg" style="max-width:100%; max-height:400px; display:none; object-fit:contain;" />
-          <span id="removeBgPreviewPlaceholder" style="color:#64748b; background:rgba(255,255,255,0.8); padding:4px 8px; border-radius:4px;">Result will appear here</span>
+          <span id="removeBgPreviewPlaceholder" style="color:#6e5551; background:rgba(255,255,255,0.8); padding:4px 8px; border-radius:4px;">Result will appear here</span>
         </div>
       </div>
     </div>
@@ -515,11 +575,11 @@
         <h2>🪄 AI Resume Tailor</h2>
         <p>Upload your resume and the job description. AI rewrites your experience to match the role.</p>
         <label style="display:block; font-weight:600; font-size:14px; margin-bottom:8px;">1. Upload Current Resume (PDF or DOCX)</label>
-        <input type="file" id="tailorResumeFile" accept=".pdf,.docx" style="width:100%; padding:10px; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:20px;">
+        <input type="file" id="tailorResumeFile" accept=".pdf,.docx" style="width:100%; padding:10px; border:1px solid #ecd3ce; border-radius:8px; margin-bottom:20px;">
         <label style="display:block; font-weight:600; font-size:14px; margin-bottom:8px;">2. Job Description (Paste or Upload)</label>
-        <input type="file" id="tailorJdFile" accept=".pdf,.docx,.txt" style="width:100%; padding:10px; border:1px dashed #cbd5e1; border-radius:8px; margin-bottom:10px;">
-        <div style="text-align:center; color:#94a3b8; font-size:12px; margin-bottom:10px;">— OR —</div>
-        <textarea id="tailorJdText" rows="6" placeholder="Paste the Job Description here..." style="width:100%; padding:12px; border:1px solid #e2e8f0; border-radius:8px; font-family:inherit; margin-bottom:20px;"></textarea>
+        <input type="file" id="tailorJdFile" accept=".pdf,.docx,.txt" style="width:100%; padding:10px; border:1px dashed #d8b8b2; border-radius:8px; margin-bottom:10px;">
+        <div style="text-align:center; color:#8d716c; font-size:12px; margin-bottom:10px;">— OR —</div>
+        <textarea id="tailorJdText" rows="6" placeholder="Paste the Job Description here..." style="width:100%; padding:12px; border:1px solid #ecd3ce; border-radius:8px; font-family:inherit; margin-bottom:20px;"></textarea>
         <button class="btn btn-primary" id="generateTailoredBtn" style="width:100%; padding:14px; font-size:16px;">🪄 Generate Optimized Resume</button>
         <div id="tailorStatus" style="margin-top:15px; font-size:14px; text-align:center; font-weight:600;"></div>
       </div>
@@ -527,20 +587,20 @@
         <div class="card-panel">
           <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
             <span style="font-weight:700; font-size:16px;">ATS Match Score</span>
-            <span id="matchScoreText" style="font-size:24px; font-weight:800; color:#4f46e5;">0%</span>
+            <span id="matchScoreText" style="font-size:24px; font-weight:800; color:#971f14;">0%</span>
           </div>
-          <div style="width:100%; height:10px; background:#e2e8f0; border-radius:999px; overflow:hidden;">
-            <div id="matchScoreBar" style="height:100%; width:0%; background:#4f46e5; transition:width 1s;"></div>
+          <div style="width:100%; height:10px; background:#ecd3ce; border-radius:999px; overflow:hidden;">
+            <div id="matchScoreBar" style="height:100%; width:0%; background:#971f14; transition:width 1s;"></div>
           </div>
-          <div id="matchDetails" style="margin-top:12px; font-size:13px; color:#64748b;"></div>
+          <div id="matchDetails" style="margin-top:12px; font-size:13px; color:#6e5551;"></div>
         </div>
         <div class="card-panel" style="flex:1; display:flex; flex-direction:column;">
           <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
             <span style="font-weight:600; font-size:14px;">PDF Preview</span>
             <a id="downloadTailoredBtn" class="btn btn-success" style="display:none;" download="Tailored_Resume.pdf">⬇️ Download PDF</a>
           </div>
-          <img id="pdfPreviewImg" style="width:100%; border:1px solid #e2e8f0; border-radius:8px; display:none;" />
-          <div id="previewPlaceholder" style="flex:1; min-height:300px; display:flex; align-items:center; justify-content:center; color:#94a3b8;">Generated PDF will appear here</div>
+          <img id="pdfPreviewImg" style="width:100%; border:1px solid #ecd3ce; border-radius:8px; display:none;" />
+          <div id="previewPlaceholder" style="flex:1; min-height:300px; display:flex; align-items:center; justify-content:center; color:#8d716c;">Generated PDF will appear here</div>
         </div>
       </div>
     </div>
@@ -550,14 +610,14 @@
   <div class="app-view" id="summarizeView" data-tool-page data-input="summarizeFileInput" data-zone="summarizeUploadZone" data-run="runSummarizeBtn" data-status="summaryStatus" style="justify-content:center; overflow-y:auto; padding:40px 20px 80px 20px;">
     <div class="card-panel" style="max-width:700px; width:100%; height:fit-content;">
       <h2 style="font-size:24px; font-weight:700; margin-bottom:8px;">🤖 Document Summarizer</h2>
-      <p style="color:#64748b; margin-bottom:24px;">Upload a PDF and get a 5-sentence summary instantly.</p>
+      <p style="color:#6e5551; margin-bottom:24px;">Upload a PDF and get a 5-sentence summary instantly.</p>
       <div class="upload-zone" id="summarizeUploadZone" style="margin-bottom:20px;">
-        <span class="icon">📤</span>
-        <p style="font-weight:600; color:#334155;">Click to upload a PDF</p>
+        <span class="icon ms" aria-hidden="true">upload_file</span>
+        <p style="font-weight:600; color:#59413d;">Click to upload a PDF</p>
         <input type="file" id="summarizeFileInput" accept=".pdf" style="display:none;">
       </div>
       <button class="btn btn-primary" id="runSummarizeBtn" style="width:100%; padding:12px; font-size:16px;" disabled>Generate Summary</button>
-      <div id="summaryResultBox" style="display:none; margin-top:24px; background:#f8fafc; padding:20px; border-radius:12px; border:1px solid #e2e8f0; line-height:1.7; font-size:15px;"></div>
+      <div id="summaryResultBox" style="display:none; margin-top:24px; background:#fff8f6; padding:20px; border-radius:12px; border:1px solid #ecd3ce; line-height:1.7; font-size:15px;"></div>
       <div id="summaryStatus" style="margin-top:15px; text-align:center; font-weight:600;"></div>
     </div>
   </div>
@@ -566,23 +626,23 @@
   <div class="app-view" id="atsView" data-tool-page data-input="atsFileInput" data-zone="atsUploadZone" data-status="atsStatus" style="justify-content:center; overflow-y:auto; padding:40px 20px 80px 20px;">
     <div class="card-panel" style="max-width:700px; width:100%; height:fit-content;">
       <h2 style="font-size:24px; font-weight:700; margin-bottom:8px;">🧠 ATS Compatibility Check</h2>
-      <p style="color:#64748b; margin-bottom:24px;">Upload your resume (PDF or DOCX) to see how well it scores against Applicant Tracking Systems.</p>
+      <p style="color:#6e5551; margin-bottom:24px;">Upload your resume (PDF or DOCX) to see how well it scores against Applicant Tracking Systems.</p>
       <div class="upload-zone" id="atsUploadZone" style="margin-bottom:20px;">
-        <span class="icon">📤</span>
-        <p style="font-weight:600; color:#334155;">Click to upload your resume</p>
+        <span class="icon ms" aria-hidden="true">upload_file</span>
+        <p style="font-weight:600; color:#59413d;">Click to upload your resume</p>
         <input type="file" id="atsFileInput" accept=".pdf,.docx" style="display:none;">
       </div>
       <div id="atsStatus" style="text-align:center; font-weight:600; margin-bottom:16px;"></div>
       <div id="atsResultBox" style="display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
           <span style="font-weight:700; font-size:18px;">Overall Score</span>
-          <span id="atsTotalScore" style="font-size:32px; font-weight:800; color:#4f46e5;">0%</span>
+          <span id="atsTotalScore" style="font-size:32px; font-weight:800; color:#971f14;">0%</span>
         </div>
-        <div style="width:100%; height:10px; background:#e2e8f0; border-radius:999px; overflow:hidden; margin-bottom:24px;">
-          <div id="atsScoreBar" style="height:100%; width:0%; background:#4f46e5; transition:width 0.5s;"></div>
+        <div style="width:100%; height:10px; background:#ecd3ce; border-radius:999px; overflow:hidden; margin-bottom:24px;">
+          <div id="atsScoreBar" style="height:100%; width:0%; background:#971f14; transition:width 0.5s;"></div>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;" id="atsBreakdown"></div>
-        <div style="margin-top:20px; font-size:14px; color:#64748b; text-align:center;">
+        <div style="margin-top:20px; font-size:14px; color:#6e5551; text-align:center;">
           <span id="atsWordCount" style="margin:0 10px;"></span> 
           <span id="atsSectionsFound" style="margin:0 10px;"></span> 
           <span id="atsSkillsDetected" style="margin:0 10px;"></span>
@@ -653,7 +713,7 @@
     <div class="modal-dialog">
       <h2 id="imageModalTitle">🖼️ Add Image</h2>
       <label>Choose image</label>
-      <input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp" style="width:100%; padding:10px; border:1px solid #e2e8f0; border-radius:8px;">
+      <input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp" style="width:100%; padding:10px; border:1px solid #ecd3ce; border-radius:8px;">
       <div class="modal-actions">
         <button class="btn" id="imageCancel">Cancel</button>
         <button class="btn btn-success" id="imageSave">✅ Add Image</button>
@@ -665,15 +725,15 @@
     // Navigation
     const views = document.querySelectorAll('.app-view');
     const homeBtn = document.getElementById('globalHomeBtn');
-    function hideAllViews() { views.forEach(v => v.classList.remove('active')); homeBtn.style.display = 'block'; }
-    function goHome() { hideAllViews(); document.getElementById('homeView').classList.add('active'); homeBtn.style.display = 'none'; layoutToolSections(); }
+    function hideAllViews() { views.forEach(v => v.classList.remove('active')); homeBtn.style.display = 'inline-flex'; setNav(''); }
+    function goHome() { hideAllViews(); document.getElementById('homeView').classList.add('active'); homeBtn.style.display = 'none'; setNav('home'); layoutToolSections(); }
     // Home tool discovery: the selected category stays active while navigating between views.
     let activeToolCategory = 'all';
     // Computers: each category panel spans as many 4px grid rows as it is tall,
     // so the panels pack into the shortest column (CSS .tool-grid.masonry).
     function layoutToolSections() {
       const grid = document.getElementById('toolGrid'); if (!grid) return;
-      const wide = window.matchMedia('(min-width: 1024px)').matches;
+      const wide = false; // flat card grid on every screen (PaperShift layout)
       grid.classList.toggle('masonry', wide);
       grid.querySelectorAll('.tool-section').forEach(section => {
         section.style.gridRowEnd = '';
@@ -692,7 +752,7 @@
       let visibleCount = 0;
       cards.forEach(card => {
         const categoryMatches = query ? true : (activeToolCategory === 'all' || card.dataset.category === activeToolCategory);
-        const textMatches = !query || card.textContent.toLowerCase().includes(query);
+        const textMatches = !query || Array.from(card.querySelectorAll('h3, p, .tc-chip')).map(el => el.textContent).join(' ').toLowerCase().includes(query);
         const visible = categoryMatches && textMatches;
         card.hidden = !visible;
         if (visible) visibleCount++;
@@ -733,8 +793,66 @@
         document.getElementById('homeView')?.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
-    function showEditor() { hideAllViews(); document.getElementById('editorView').classList.add('active'); if (pdfData) closeSidebar(); else openSidebar(); }
-    function showConverter(tool) { hideAllViews(); document.getElementById('converterView').classList.add('active'); document.getElementById('converterIframe').src = `/converter?tool=${tool}`; }
+
+    // ---- Home hero: quick-switch converter + drop zone (PaperShift layout) ----
+    // The chosen file is handed to the converter tool's own file box, so the
+    // tool opens on its next step with the file already picked.
+    (function heroConverter() {
+      const pairs = Array.from(document.querySelectorAll('.ps-pair'));
+      const drop = document.getElementById('heroDrop');
+      const input = document.getElementById('heroFile');
+      if (!pairs.length || !drop || !input) return;
+      const $id = id => document.getElementById(id);
+      let current = pairs[0];
+      const byExt = { doc: 'word-to-pdf', docx: 'word-to-pdf', xls: 'excel-to-pdf', xlsx: 'excel-to-pdf', ppt: 'powerpoint-to-pdf', pptx: 'powerpoint-to-pdf',
+                      jpg: 'images-to-pdf', jpeg: 'images-to-pdf', png: 'images-to-pdf', webp: 'images-to-pdf', heic: 'images-to-pdf' };
+      function choose(btn) {
+        current = btn;
+        pairs.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        $id('heroFrom').textContent = btn.dataset.from; $id('heroTo').textContent = btn.dataset.to;
+        $id('heroFromIcon').textContent = btn.dataset.fromIcon; $id('heroToIcon').textContent = btn.dataset.toIcon;
+        $id('heroCta').textContent = btn.dataset.cta; $id('heroToolName').textContent = btn.dataset.name;
+        input.accept = btn.dataset.accept || ''; input.multiple = !!btn.dataset.multiple;
+        $id('heroNote').textContent = '';
+      }
+      pairs.forEach(btn => btn.addEventListener('click', () => choose(btn)));
+      $id('heroOpen')?.addEventListener('click', () => showConverter(current.dataset.tool));
+      function openWith(files) {
+        files = Array.from(files || []); if (!files.length) return;
+        let tool = current.dataset.tool;
+        const ext = (files[0].name.split('.').pop() || '').toLowerCase();
+        // A Word, Excel, PowerPoint or image file always goes to the tool that reads it.
+        if (ext !== 'pdf' && byExt[ext]) tool = byExt[ext];
+        if (ext === 'pdf' && !current.dataset.accept.includes('pdf')) tool = 'pdf-to-word';
+        $id('heroNote').textContent = files.length + (files.length === 1 ? ' file' : ' files') + ' selected. Opening the tool…';
+        showConverter(tool);
+        const frame = document.getElementById('converterIframe');
+        frame.addEventListener('load', function handOver() {
+          frame.removeEventListener('load', handOver);
+          try {
+            const box = frame.contentDocument.getElementById('files');
+            if (!box) return;
+            const dt = new DataTransfer(); files.forEach(f => dt.items.add(f));
+            box.files = dt.files;
+            box.dispatchEvent(new Event('change', { bubbles: true }));
+          } catch (err) { console.warn('Could not pass the file to the tool', err); }
+          $id('heroNote').textContent = '';
+        });
+        input.value = '';
+      }
+      input.addEventListener('change', () => openWith(input.files));
+      ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('drag-over'); }));
+      ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, () => drop.classList.remove('drag-over')));
+      drop.addEventListener('drop', e => { e.preventDefault(); openWith(e.dataTransfer && e.dataTransfer.files); });
+    })();
+    // Tool cards and the brand work with the keyboard too.
+    document.addEventListener('keydown', e => {
+      const t = e.target;
+      if ((e.key === 'Enter' || e.key === ' ') && t instanceof HTMLElement && (t.classList.contains('tool-card') || t.classList.contains('brand'))) { e.preventDefault(); t.click(); }
+    });
+    function setNav(key) { document.querySelectorAll('.ps-nav [data-nav]').forEach(b => { if (b.dataset.nav === key) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }); }
+    function showEditor() { hideAllViews(); document.getElementById('editorView').classList.add('active'); setNav('editor'); if (pdfData) closeSidebar(); else openSidebar(); }
+    function showConverter(tool) { hideAllViews(); document.getElementById('converterView').classList.add('active'); document.getElementById('converterIframe').src = `/converter?tool=${tool}`; setNav(tool); }
     function showTailor() { hideAllViews(); document.getElementById('tailorView').classList.add('active'); }
     function showSummarize() { hideAllViews(); document.getElementById('summarizeView').classList.add('active'); }
     function showAts() { hideAllViews(); document.getElementById('atsView').classList.add('active'); }
@@ -1191,8 +1309,8 @@
         const res = await fetch('/api/protect-pdf', { method: 'POST', body: fd });
         if (!res.ok) { const err = await res.json(); throw new Error(err.error || 'Failed to protect'); }
         downloadBlob(await res.blob(), 'protected.pdf');
-        $('protectStatus').textContent = '✅ Success! File downloaded.'; $('protectStatus').style.color = '#059669';
-      } catch (err) { $('protectStatus').textContent = '❌ ' + err.message; $('protectStatus').style.color = '#dc2626'; } finally { runProtectBtn.disabled = false; runProtectBtn.textContent = 'Encrypt & Download'; }
+        $('protectStatus').textContent = '✅ Success! File downloaded.'; $('protectStatus').style.color = '#166534';
+      } catch (err) { $('protectStatus').textContent = '❌ ' + err.message; $('protectStatus').style.color = '#ba1a1a'; } finally { runProtectBtn.disabled = false; runProtectBtn.textContent = 'Encrypt & Download'; }
     };
 
     // ================= UNLOCK PDF LOGIC =================
@@ -1222,8 +1340,8 @@
         const res = await fetch('/api/unlock-pdf', { method: 'POST', body: fd });
         if (!res.ok) { const err = await res.json(); throw new Error(err.error || 'Failed to unlock'); }
         downloadBlob(await res.blob(), 'unlocked.pdf');
-        $('unlockStatus').textContent = '✅ Success! File downloaded.'; $('unlockStatus').style.color = '#059669';
-      } catch (err) { $('unlockStatus').textContent = '❌ ' + err.message; $('unlockStatus').style.color = '#dc2626'; } finally { runUnlockBtn.disabled = false; runUnlockBtn.textContent = 'Remove Password'; }
+        $('unlockStatus').textContent = '✅ Success! File downloaded.'; $('unlockStatus').style.color = '#166534';
+      } catch (err) { $('unlockStatus').textContent = '❌ ' + err.message; $('unlockStatus').style.color = '#ba1a1a'; } finally { runUnlockBtn.disabled = false; runUnlockBtn.textContent = 'Remove Password'; }
     };
 
     // ================= ENHANCE IMAGE LOGIC =================
@@ -1273,9 +1391,9 @@
         const res = await fetch('/api/enhance-image', { method: 'POST', body: fd });
         if (!res.ok) throw new Error(await errorFrom(res, 'Enhancement failed.'));
         downloadBlob(await res.blob(), 'enhanced.jpg');
-        $('enhanceStatus').textContent = '✅ Enhanced image downloaded.'; $('enhanceStatus').style.color = '#059669';
+        $('enhanceStatus').textContent = '✅ Enhanced image downloaded.'; $('enhanceStatus').style.color = '#166534';
       } catch (err) {
-        $('enhanceStatus').textContent = '❌ ' + err.message; $('enhanceStatus').style.color = '#dc2626';
+        $('enhanceStatus').textContent = '❌ ' + err.message; $('enhanceStatus').style.color = '#ba1a1a';
       } finally {
         runEnhanceBtn.disabled = false; runEnhanceBtn.textContent = 'Apply & Download';
       }
@@ -1322,9 +1440,9 @@
         
         // Auto Download
         const a = document.createElement('a'); a.href = url; a.download = 'no-bg.png'; a.click();
-        $('removeBgStatus').textContent = '✅ Background removed! Download started.'; $('removeBgStatus').style.color = '#059669';
+        $('removeBgStatus').textContent = '✅ Background removed! Download started.'; $('removeBgStatus').style.color = '#166534';
       } catch (err) {
-        $('removeBgStatus').textContent = '❌ ' + err.message; $('removeBgStatus').style.color = '#dc2626';
+        $('removeBgStatus').textContent = '❌ ' + err.message; $('removeBgStatus').style.color = '#ba1a1a';
       } finally {
         runRemoveBgBtn.disabled = false; runRemoveBgBtn.textContent = 'Remove Background';
       }
@@ -1347,12 +1465,12 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Could not read this PDF.');
         summarizePdfBase64 = data.pdf; runSummarizeBtn.disabled = false;
-      } catch (err) { $('summaryStatus').textContent = '❌ ' + err.message; $('summaryStatus').style.color = '#dc2626'; }
+      } catch (err) { $('summaryStatus').textContent = '❌ ' + err.message; $('summaryStatus').style.color = '#ba1a1a'; }
     };
     runSummarizeBtn.onclick = async () => {
       if (!summarizePdfBase64) return;
-      runSummarizeBtn.disabled = true; runSummarizeBtn.textContent = '⏳ Generating...'; $('summaryStatus').textContent = 'Reading document and asking AI...'; $('summaryStatus').style.color = '#4f46e5'; $('summaryResultBox').style.display = 'none';
-      try { const res = await fetch('/api/summarize', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pdf: summarizePdfBase64 }) }); const data = await res.json(); if (!res.ok) throw new Error(data.error); $('summaryResultBox').textContent = data.summary; $('summaryResultBox').style.display = 'block'; $('summaryStatus').textContent = '✅ Summary generated!'; $('summaryStatus').style.color = '#059669'; } catch (err) { $('summaryStatus').textContent = '❌ ' + err.message; $('summaryStatus').style.color = '#dc2626'; } finally { runSummarizeBtn.disabled = false; runSummarizeBtn.textContent = 'Generate Summary'; }
+      runSummarizeBtn.disabled = true; runSummarizeBtn.textContent = '⏳ Generating...'; $('summaryStatus').textContent = 'Reading document and asking AI...'; $('summaryStatus').style.color = '#971f14'; $('summaryResultBox').style.display = 'none';
+      try { const res = await fetch('/api/summarize', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pdf: summarizePdfBase64 }) }); const data = await res.json(); if (!res.ok) throw new Error(data.error); $('summaryResultBox').textContent = data.summary; $('summaryResultBox').style.display = 'block'; $('summaryStatus').textContent = '✅ Summary generated!'; $('summaryStatus').style.color = '#166534'; } catch (err) { $('summaryStatus').textContent = '❌ ' + err.message; $('summaryStatus').style.color = '#ba1a1a'; } finally { runSummarizeBtn.disabled = false; runSummarizeBtn.textContent = 'Generate Summary'; }
     };
 
     // ================= ATS LOGIC =================
@@ -1361,13 +1479,13 @@
     atsUploadZone.onclick = () => atsFileInput.click();
     atsFileInput.onchange = async (e) => {
       const file = e.target.files[0]; if (!file) return;
-      atsUploadZone.querySelector('p').textContent = file.name; $('atsStatus').textContent = 'Analysing resume...'; $('atsStatus').style.color = '#4f46e5'; $('atsResultBox').style.display = 'none';
+      atsUploadZone.querySelector('p').textContent = file.name; $('atsStatus').textContent = 'Analysing resume...'; $('atsStatus').style.color = '#971f14'; $('atsResultBox').style.display = 'none';
       const fd = new FormData(); fd.append('file', file);
       try { const res = await fetch('/api/ats-check', { method: 'POST', body: fd }); const data = await res.json(); if (!res.ok) throw new Error(data.error);
         $('atsResultBox').style.display = 'block'; $('atsTotalScore').textContent = data.total + '%'; $('atsScoreBar').style.width = data.total + '%'; $('atsBreakdown').innerHTML = '';
-        for (const [key, val] of Object.entries(data.breakdown)) { const div = document.createElement('div'); const label = key.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase()); const pct = Math.round((val.score / val.max) * 100); div.style.cssText = 'background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #e2e8f0;'; div.innerHTML = `<div style="display:flex; justify-content:space-between; font-size:13px; font-weight:600;"><span>${label}</span><span>${val.score}/${val.max}</span></div><div style="width:100%; height:4px; background:#e2e8f0; border-radius:999px; margin-top:6px;"><div style="height:100%; width:${pct}%; background:#4f46e5; border-radius:999px;"></div></div>`; $('atsBreakdown').appendChild(div); }
+        for (const [key, val] of Object.entries(data.breakdown)) { const div = document.createElement('div'); const label = key.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase()); const pct = Math.round((val.score / val.max) * 100); div.style.cssText = 'background:#fff8f6; padding:10px; border-radius:8px; border:1px solid #ecd3ce;'; div.innerHTML = `<div style="display:flex; justify-content:space-between; font-size:13px; font-weight:600;"><span>${label}</span><span>${val.score}/${val.max}</span></div><div style="width:100%; height:4px; background:#ecd3ce; border-radius:999px; margin-top:6px;"><div style="height:100%; width:${pct}%; background:#971f14; border-radius:999px;"></div></div>`; $('atsBreakdown').appendChild(div); }
         $('atsWordCount').textContent = `📝 ${data.word_count} words`; $('atsSectionsFound').textContent = `📑 ${data.sections_found} sections`; $('atsSkillsDetected').textContent = `🛠️ ${data.skills_detected} skills`; $('atsStatus').textContent = ''; 
-      } catch (err) { $('atsStatus').textContent = '❌ ' + err.message; $('atsStatus').style.color = '#dc2626'; }
+      } catch (err) { $('atsStatus').textContent = '❌ ' + err.message; $('atsStatus').style.color = '#ba1a1a'; }
     };
 
     // ================= AI RESUME TAILOR LOGIC =================
@@ -1376,13 +1494,13 @@
       const file = $('tailorResumeFile').files[0]; const jdText = $('tailorJdText').value; const jdFile = $('tailorJdFile').files[0];
       if (!file) { alert('Please upload your resume.'); return; } if (!jdText.trim() && !jdFile) { alert('Please paste or upload the Job Description.'); return; }
       const formData = new FormData(); formData.append('resume', file); if (jdText) formData.append('jd', jdText); if (jdFile) formData.append('jd_file', jdFile);
-      generateTailoredBtn.disabled = true; generateTailoredBtn.textContent = '⏳ Analyzing & Rewriting...'; $('tailorStatus').textContent = 'Calling AI and generating PDF...'; $('tailorStatus').style.color = '#4f46e5'; $('tailorResultArea').style.display = 'none'; $('downloadTailoredBtn').style.display = 'none'; $('previewPlaceholder').style.display = 'flex'; $('pdfPreviewImg').style.display = 'none';
+      generateTailoredBtn.disabled = true; generateTailoredBtn.textContent = '⏳ Analyzing & Rewriting...'; $('tailorStatus').textContent = 'Calling AI and generating PDF...'; $('tailorStatus').style.color = '#971f14'; $('tailorResultArea').style.display = 'none'; $('downloadTailoredBtn').style.display = 'none'; $('previewPlaceholder').style.display = 'flex'; $('pdfPreviewImg').style.display = 'none';
       try { const res = await fetch('/api/tailor-resume', { method: 'POST', body: formData }); if (!res.ok) { const err = await res.json(); throw new Error(err.error || 'Failed'); } const data = await res.json();
-        $('tailorResultArea').style.display = 'flex'; $('matchScoreText').textContent = data.match_score + '%'; $('matchScoreBar').style.width = data.match_score + '%'; $('matchScoreBar').style.background = data.match_score >= 80 ? '#059669' : (data.match_score >= 60 ? '#d97706' : '#dc2626');
+        $('tailorResultArea').style.display = 'flex'; $('matchScoreText').textContent = data.match_score + '%'; $('matchScoreBar').style.width = data.match_score + '%'; $('matchScoreBar').style.background = data.match_score >= 80 ? '#166534' : (data.match_score >= 60 ? '#d97706' : '#ba1a1a');
         if (data.missing_keywords?.length > 0) { const strong = document.createElement('strong'); strong.textContent = 'Consider adding: '; $('matchDetails').replaceChildren(strong, document.createTextNode(data.missing_keywords.slice(0, 5).map(String).join(', '))); } else { $('matchDetails').replaceChildren(); }
         if (data.preview_img_b64) { $('pdfPreviewImg').src = `data:image/png;base64,${data.preview_img_b64}`; $('pdfPreviewImg').style.display = 'block'; $('previewPlaceholder').style.display = 'none'; }
-        const pdfBytes = Uint8Array.from(atob(data.pdf_b64), c => c.charCodeAt(0)); const blob = new Blob([pdfBytes], { type: 'application/pdf' }); const url = URL.createObjectURL(blob); $('downloadTailoredBtn').href = url; $('downloadTailoredBtn').style.display = 'inline-flex'; $('tailorStatus').textContent = '✅ Success! Preview generated.'; $('tailorStatus').style.color = '#059669';
-      } catch (err) { $('tailorStatus').textContent = '❌ ' + err.message; $('tailorStatus').style.color = '#dc2626'; } finally { generateTailoredBtn.disabled = false; generateTailoredBtn.textContent = '🪄 Generate Optimized Resume'; }
+        const pdfBytes = Uint8Array.from(atob(data.pdf_b64), c => c.charCodeAt(0)); const blob = new Blob([pdfBytes], { type: 'application/pdf' }); const url = URL.createObjectURL(blob); $('downloadTailoredBtn').href = url; $('downloadTailoredBtn').style.display = 'inline-flex'; $('tailorStatus').textContent = '✅ Success! Preview generated.'; $('tailorStatus').style.color = '#166534';
+      } catch (err) { $('tailorStatus').textContent = '❌ ' + err.message; $('tailorStatus').style.color = '#ba1a1a'; } finally { generateTailoredBtn.disabled = false; generateTailoredBtn.textContent = '🪄 Generate Optimized Resume'; }
     };
   </script>
 </body>
